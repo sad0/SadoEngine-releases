@@ -1,0 +1,40 @@
+# Sado Engine: alpha for testers
+
+Sado Engine plays the Baldur's Gate games with its own program and its own interface. It holds nothing of the games: no picture, no
+sound, no text of theirs. It reads them from **your own copy** of the Enhanced Editions, and never writes into it.
+
+**This is an alpha.** Things are missing, things are broken, and a save may not work with the next version. That is why you are here.
+
+## What to play
+| | State |
+|---|---|
+| **Baldur's Gate** | **Start here.** The main story has been played from Candlekeep to the end in our automated runs, with help in two fights |
+| Baldur's Gate II | Experimental. The first dungeon and the circus have been played, the rest is under way |
+| Siege of Dragonspear, Throne of Bhaal | Experimental. Not played through by us |
+| The trilogy, one party from game to game | Experimental. Built from your two games, no EET needed. Keep a save from before each passage |
+| Mods | Experimental. A few were installed as a test, most were not |
+| Multiplayer | None |
+
+## What you need
+- Baldur's Gate: Enhanced Edition or Baldur's Gate II: Enhanced Edition, from Steam, GOG or Beamdog. We test with 2.7.3.
+- Windows 10 or 11 (DirectX 12 or Vulkan), or Linux (Vulkan, glibc 2.39 or newer). 64 bits.
+
+**The Windows version has only been run under Wine so far, never on a real Windows.** If it does not start, that is the most useful
+report you can send.
+
+## Start
+1. Download the archive for your system from the [releases page](https://github.com/sad0/SadoEngine-releases/releases) (the first one is not there yet), and unpack it into a folder of its own (not the game's).
+2. Start `sado-engine`. The program is not signed: Windows may ask before it runs it the first time.
+3. It looks for your games by itself. If it finds none, drop the game's folder on the window.
+
+## Report a bug
+Press **B** in the game (or "Report a bug" in the options), write what happened, and send the file it makes in the testers' channel.
+It holds the log, a picture and a save. Nothing is ever sent by itself.
+If the program does not start, send the newest file of `Documents/Sado Engine/logs`.
+
+## New versions
+The title screen tells you when there is one; one click fetches it, checks it and restarts. The version you had is kept. It asks this
+page for the list of versions and sends nothing about you; you can turn it off in the options, page "Game".
+
+---
+Sado Engine is not made, approved or supported by Beamdog, BioWare or Wizards of the Coast.
