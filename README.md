@@ -5,6 +5,10 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 
 **This is an alpha.** Things are missing, things are broken, and a save may not work with the next version. That is why you are here.
 
+## New in alpha.6
+**Saving works whatever the game's folder is called.** When it had "Baldur's Gate" in its name, as the stores name it, every save was
+refused with "looks like an EE game folder". Thank you to twicetested for the report.
+
 ## New in alpha.5
 **A companion could be lost for good.** Whoever was dead when the siege of Dragonspear began left the party and could not be raised any more. A few
 other scenes may have done the same. A save made after such a loss is not mended: go back to one from before.
