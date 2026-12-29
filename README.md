@@ -9,11 +9,14 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 | | State |
 |---|---|
 | **Baldur's Gate** | **Start here.** The main story has been played from Candlekeep to the end in our automated runs, with help in two fights |
-| Baldur's Gate II | Experimental. The first dungeon and the circus have been played, the rest is under way |
+| Baldur's Gate II | Experimental. The main story has been played up to the way out of the Underdark in our automated runs. The last chapters are under way, and many side quests were not tried |
 | Siege of Dragonspear, Throne of Bhaal | Experimental. Not played through by us |
 | The trilogy, one party from game to game | Experimental. Built from your two games, no EET needed. Keep a save from before each passage |
 | Mods | Experimental. A few were installed as a test, most were not |
 | Multiplayer | None |
+
+Please also try **the camp**, our own addition: talk to Imoen on the road out of Candlekeep, read the letter she gives you, then visit
+the camp from the world map. The setup page of a new game can turn it off.
 
 ## What you need
 - Baldur's Gate: Enhanced Edition or Baldur's Gate II: Enhanced Edition, from Steam, GOG or Beamdog. We test with 2.7.3.
@@ -23,9 +26,9 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 report you can send.
 
 ## Start
-1. Download the archive for your system from the [releases page](https://github.com/sad0/SadoEngine-releases/releases) (the first one is not there yet), and unpack it into a folder of its own (not the game's).
+1. Download the archive for your system from the [releases page](https://github.com/sad0/SadoEngine-releases/releases/latest), and unpack it into a folder of its own (not the game's).
 2. Start `sado-engine`. The program is not signed: Windows may ask before it runs it the first time.
-3. It looks for your games by itself. If it finds none, drop the game's folder on the window.
+3. It looks for your games by itself. If it finds none, paste the path of the game's folder (Ctrl+V), or find it in the list of folders.
 
 ## Report a bug
 Press **B** in the game (or "Report a bug" in the options), write what happened, and send the file it makes in the testers' channel.
