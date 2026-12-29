@@ -1,0 +1,47 @@
+# Example: more to choose from for the class "Hero". It needs the mod Hero (customclass) switched on: that one brings the page's
+# prices and the rest of the catalogue.
+[mod]
+id = "ex-class"
+name = "Tough and learned (example)"
+version = "1.0"
+description = "Two steps of thick skin and a gift for old stories, for the class of your own."
+category = "rules"
+
+# a ladder: one of a `group` at most, named "Ladder: step"
+[[class_features]]
+id = "ex_skin_1"
+name = "Thick skin: a little"
+price = 6
+group = "ex_skin"
+theme = "body"
+about = "Physical resistance: half a point at each level."
+gives = { grows = { physical_resistance = 50 } }
+
+[[class_features]]
+id = "ex_skin_2"
+name = "Thick skin: a lot"
+price = 11
+group = "ex_skin"
+theme = "body"
+about = "Physical resistance: one point at each level."
+gives = { grows = { physical_resistance = 100 } }
+
+[[class_features]]
+id = "ex_stories"
+name = "Old stories"
+names = { fr_FR = "Vieilles histoires" }
+price = 3
+theme = "rogue"
+about = "Six points of lore at each level."
+gives = { lore = 6 }
+
+# powers of the game: the cells of a class table, at their levels
+[[class_features]]
+id = "ex_rage"
+name = "Rage of the old stories"
+price = 8
+theme = "warrior"
+class = "FIGHTER"
+kit = "BERSERKER"
+needs = ["ex_stories"]
+powers = [{ from = "CLABFI02", spells = ["SPCL321"] }]

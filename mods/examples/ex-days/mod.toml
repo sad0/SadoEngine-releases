@@ -1,0 +1,10 @@
+# Example: time, dice, and what a mod remembers: in the save, for the player, on a creature.
+[mod]
+id = "ex-days"
+name = "Days on the road (example)"
+version = "1.0"
+description = "Now and then the party finds a few coins on the road."
+category = "comfort"
+
+[lua]
+rules = ["rules.lua"]

@@ -1,0 +1,14 @@
+# Sample mod that reacts: a companion hurt below a quarter of their hit points draws a second wind.
+[mod]
+id = "dis-second-wind"
+name = "Second wind (sample)"
+version = "1.0"
+description = "Once a day, a companion hurt below a quarter of their hit points draws a second wind and heals."
+
+[lua]
+rules = ["rules.lua"]
+
+[options.healing]
+label = "How much it heals"
+choices = ["little", "much"]
+default = "little"

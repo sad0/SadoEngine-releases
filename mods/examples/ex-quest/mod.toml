@@ -1,0 +1,70 @@
+# Example: a small quest in a dialogue of the game, with its journal entries. No Lua.
+# Firebead Elvenhair borrows 100 gold and gives back 150 a day later.
+[mod]
+id = "ex-quest"
+name = "A loan (example)"
+version = "1.0"
+description = "Firebead Elvenhair, in Beregost, would like to borrow some gold."
+category = "quests"
+games = ["bg1"]
+
+[strings]
+worried = "You look worried."
+asks = "A dealer holds a book for me until tonight, and my purse is a hundred gold short. Would you lend it? You will have it back tomorrow, and fifty more."
+lend = "Here it is."
+refuse = "Not today."
+thanks = "Bless you. Come back in a day."
+back = "Did you get your book?"
+paid = "I did, and it is worth every coin. Here is your gold, and my thanks."
+journal_lent = "A loan\n\nI lent Firebead Elvenhair a hundred gold. He will pay me back in a day."
+journal_paid = "A loan\n\nFirebead Elvenhair paid me back, with fifty gold more."
+
+# a reply more in a state of the game
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_add_reply"
+state = 6
+text = "worried"
+trigger = 'Global("EX_LOAN","GLOBAL",0)'
+next = "asks"
+
+# the new states, by a name of ours
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_add_state"
+label = "asks"
+text = "asks"
+
+  [[patch.replies]]
+  text = "lend"
+  trigger = 'PartyGoldGT(99)'
+  action = 'TakePartyGold(100) SetGlobal("EX_LOAN","GLOBAL",1) SetGlobalTimer("EX_LOAN_DAY","GLOBAL",ONE_DAY)'
+  journal = "journal_lent"
+  flags = 64                     # an open quest
+  next = "thanks"
+
+  [[patch.replies]]
+  text = "refuse"
+
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_add_state"
+label = "thanks"
+text = "thanks"
+
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_add_reply"
+state = 6
+text = "back"
+trigger = 'Global("EX_LOAN","GLOBAL",1) GlobalTimerExpired("EX_LOAN_DAY","GLOBAL")'
+action = 'GiveGoldForce(150) SetGlobal("EX_LOAN","GLOBAL",2)'
+journal = "journal_paid"
+flags = 256                      # a finished quest
+next = "paid"
+
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_add_state"
+label = "paid"
+text = "paid"

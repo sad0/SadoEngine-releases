@@ -1,0 +1,38 @@
+# Sample native mod: Firebead Elvenhair (Candlekeep) gets one more reply
+# in his last state (state 6, trigger True()), leading to a new state of his dialogue.
+# With Imoen in the party, she interjects in that state first (INTERJECT_COPY_TRANS): her line, Firebead's answer,
+# then state 6's replies as the whole stack leaves them (the new reply included).
+[mod]
+id = "dis-chat"
+name = "Sado Engine chat (sample)"
+version = "0.1"
+description = "Firebead Elvenhair has something more to say, and Imoen too when she is there."
+
+[strings]
+ask = "Have you heard of the Sado Engine?"
+answer = "A new engine for old tales, they say. Every mod can come and go without breaking the others."
+bye = "Thank you. Farewell."
+imoen = "Firebead! Still trading in dusty scrolls?"
+firebead = "Imoen, child. Dusty, yes, and still worth more than your manners."
+
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_add_reply"
+state = 6
+text = "ask"
+next = "engine"
+
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_add_state"
+label = "engine"
+text = "answer"
+replies = [{ text = "bye", action = 'SetGlobal("DIS_FIREBEAD","GLOBAL",1)' }]
+
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_interject"
+state = 6
+global = "DIS_FIREBEAD_IJ"
+trigger = 'InParty("IMOEN2")'
+lines = [{ dlg = "IMOEN2J", text = "imoen" }, { dlg = "FIREBE", text = "firebead" }]

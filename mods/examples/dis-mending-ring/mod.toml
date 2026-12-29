@@ -1,0 +1,19 @@
+# Sample mod with an effect of its own: the Ring of the Princes +1 also mends its wearer out of a fight.
+[mod]
+id = "dis-mending-ring"
+name = "Mending ring (sample)"
+version = "1.0"
+description = "The Ring of the Princes +1 also mends its wearer, out of a fight."
+
+[lua]
+rules = ["rules.lua"]
+effects = ["mending"]
+
+# worn (timing 2) on the wearer (target 1); param1: hit points a round
+[[patch]]
+file = "RING06.ITM"
+op = "effect_add"
+effect = "mending"
+target = 1
+timing = 2
+param1 = 2

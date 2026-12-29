@@ -1,0 +1,16 @@
+# Example: an upgrade of one single item, paid with gold. Alt + U hones the melee weapon in the hand of the first
+# selected member, for 100 gold.
+[mod]
+id = "ex-hone"
+name = "Hone (example)"
+version = "1.0"
+description = "Alt + U hones the melee weapon in hand, for 100 gold: +1 to hit. Once for each weapon."
+category = "items"
+
+[lua]
+rules = ["rules.lua"]
+
+[strings]
+honed = "Honed"
+honed_text = "+1 to hit"
+done = "{item} is honed."

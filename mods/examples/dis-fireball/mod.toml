@@ -1,0 +1,21 @@
+# Sample native mod: Fireball (SPWI304) by named fields. Every ability's damage
+# effect (opcode 12) rolls d8 instead of d6, and every ability reaches farther. Another mod that changes other
+# fields of the spell (say its casting time) stacks with it; one that sets the same fields to other values is
+# reported by `sado-engine mods --conflicts --profile p.toml`.
+[mod]
+id = "dis-fireball"
+name = "Sado Engine fireball (sample)"
+version = "0.1"
+description = "Fireball rolls eight-sided dice and reaches farther."
+
+[[patch]]
+file = "SPWI304.SPL"
+op = "set"
+path = "ability[*].effect[opcode=12].dice_sides"
+value = 8
+
+[[patch]]
+file = "SPWI304.SPL"
+op = "set"
+path = "ability[*].range"
+value = 60

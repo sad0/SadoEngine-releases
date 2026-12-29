@@ -1,0 +1,117 @@
+# Example: a new item, changes to an item of the game, a table, options and a second language. No Lua.
+# files/EXDIRK.ITM is a bare item: it holds what has no name in a patch, the rest is said here.
+[mod]
+id = "ex-gear"
+name = "Gear (example)"
+version = "1.0"
+description = "A frosty dirk in Firebead's house, and a bastard sword that costs more."
+category = "items"
+games = ["bg1"]
+
+[options.light]
+label = "The bastard sword is lighter"
+default = false
+
+[options.price]
+label = "Price of the bastard sword"
+choices = ["fair", "steep"]
+default = "fair"
+
+# ---------------------------------------------------------------- texts
+[strings]
+dirk = "Dirk"
+frost_dirk = "Winter's Dirk"
+dirk_text = "A plain dirk, cold to the touch."
+frost_dirk_text = "It bites with the cold of a winter night.\n\n+1 to hit, 1d4 damage and 1 point of cold. +1 to armor class while it is held."
+
+[translations.fr_FR]
+dirk = "Dague"
+frost_dirk = "Dague de l'hiver"
+
+# ---------------------------------------------------------------- the new item
+[[patch]]
+file = "EXDIRK.ITM"
+op = "strref"
+field = "name_unidentified"
+string = "dirk"
+
+[[patch]]
+file = "EXDIRK.ITM"
+op = "strref"
+field = "name_identified"
+string = "frost_dirk"
+
+[[patch]]
+file = "EXDIRK.ITM"
+op = "strref"
+field = "desc_unidentified"
+string = "dirk_text"
+
+[[patch]]
+file = "EXDIRK.ITM"
+op = "strref"
+field = "desc_identified"
+string = "frost_dirk_text"
+
+# one point of cold with each hit: on the target (2), at once and for good (timing 1), cold is 2 << 16
+[[patch]]
+file = "EXDIRK.ITM"
+op = "effect_add"
+ability = 0
+opcode = 12
+target = 2
+timing = 1
+param1 = 1
+param2 = 0x20000
+
+# armor class, while it is held: on the wearer (1), as long as it is worn (timing 2)
+[[patch]]
+file = "EXDIRK.ITM"
+op = "effect_add"
+opcode = 0
+target = 1
+timing = 2
+param1 = 1
+
+# ---------------------------------------------------------------- where it is found
+[[patch]]
+file = "BG3333.ARE"
+op = "area_items"
+at = "Container 1"
+add = [{ item = "EXDIRK" }]
+
+# ---------------------------------------------------------------- an item of the game
+[[patch]]
+file = "SW1H01.ITM"
+op = "field"
+field = "price"
+value = 40
+when = "price=fair"
+
+[[patch]]
+file = "SW1H01.ITM"
+op = "field"
+field = "price"
+value = 90
+when = "price=steep"
+
+[[patch]]
+file = "SW1H01.ITM"
+op = "field"
+field = "weight"
+value = 6
+when = "light"
+
+[[patch]]
+file = "SW1H01.ITM"
+op = "set"
+path = "ability[0].speed"
+value = 6
+
+# ---------------------------------------------------------------- a table
+[[patch]]
+file = "LOREBON.2DA"
+op = "twoda_set"
+row = "18"
+col = "VALUE"
+value = "12"

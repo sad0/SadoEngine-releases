@@ -1,0 +1,17 @@
+# Example: a window of its own. The rules count, the window shows; Alt + K opens it.
+[mod]
+id = "ex-tally"
+name = "Tally (example)"
+version = "1.0"
+description = "Alt + K shows how many enemies each companion has struck down."
+category = "interface"
+
+[lua]
+rules = ["rules.lua"]
+interface = ["window.lua"]
+
+[strings]
+title = "Tally"
+none = "Nobody has fallen yet."
+line = "{name}: {n}"
+clear = "Start again"

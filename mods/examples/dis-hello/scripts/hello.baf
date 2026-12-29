@@ -1,0 +1,8 @@
+// Once per game: the party gains 1 XP and the global DIS_HELLO marks it.
+IF
+  Global("DIS_HELLO","GLOBAL",0)
+THEN
+  RESPONSE #100
+    SetGlobal("DIS_HELLO","GLOBAL",1)
+    AddexperienceParty(1)
+END

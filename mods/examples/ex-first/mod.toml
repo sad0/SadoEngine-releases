@@ -1,0 +1,9 @@
+[mod]
+id = "ex-first"
+name = "Next! (example)"
+version = "1.0"
+description = "A companion who strikes an enemy down heals two points."
+category = "rules"
+
+[lua]
+rules = ["rules.lua"]

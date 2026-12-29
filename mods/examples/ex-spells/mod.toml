@@ -1,0 +1,97 @@
+# Example: a cantrip, and a wizard spell of level 10 with the places to cast it. No Lua.
+# files/EXWARM.SPL and files/EXSTORM.SPL are bare spells; names, texts and effects are here.
+[mod]
+id = "ex-spells"
+name = "Spells (example)"
+version = "1.0"
+description = "Warm Hands, a cantrip for mages, and Sky's Wrath, a spell of level 10."
+category = "spells"
+
+[strings]
+warm = "Warm Hands"
+warm_text = "Warm Hands\n\nLevel: 0 (cantrip, at will)\nRange: Touch\n\nA small flame in the palm of the caster. It burns one creature for 1d2 points of fire."
+storm = "Sky's Wrath"
+storm_text = "Sky's Wrath\n\nLevel: 10\nRange: Long\n\nLightning falls on one creature: 20d6 points of electricity, half with a saving throw."
+
+[options.high]
+label = "Level 10 too"
+default = true
+
+# ---------------------------------------------------------------- the levels of the spells
+[[spells]]
+file = "EXWARM"
+level = 0
+classes = ["MAGE", "SORCERER"]
+
+[[spells]]
+file = "EXSTORM"
+level = 10
+when = "high"
+
+# ---------------------------------------------------------------- who can cast them
+# cantrips at will: a mage chooses one, a second one from level 5
+[[spell_levels]]
+classes = ["MAGE", "SORCERER"]
+level = 0
+known = { 1 = 1, 5 = 2 }
+
+# a level above the game's: one place a day from class level 21, two from 24
+[[spell_levels]]
+classes = ["MAGE"]
+level = 10
+slots = { 21 = 1, 24 = 2 }
+when = "high"
+
+# ---------------------------------------------------------------- Warm Hands
+[[patch]]
+file = "EXWARM.SPL"
+op = "strref"
+field = "name"
+string = "warm"
+
+[[patch]]
+file = "EXWARM.SPL"
+op = "strref"
+field = "desc"
+string = "warm_text"
+
+# fire: 8 << 16. Power 1: a globe against level 1 stops it
+[[patch]]
+file = "EXWARM.SPL"
+op = "effect_add"
+ability = 0
+opcode = 12
+target = 2
+timing = 1
+power = 1
+param2 = 0x80000
+dice_count = 1
+dice_sides = 2
+
+# ---------------------------------------------------------------- Sky's Wrath
+[[patch]]
+file = "EXSTORM.SPL"
+op = "strref"
+field = "name"
+string = "storm"
+
+[[patch]]
+file = "EXSTORM.SPL"
+op = "strref"
+field = "desc"
+string = "storm_text"
+
+# electricity: 4 << 16; a saving throw against spells (save_type 1) halves it (special 256)
+[[patch]]
+file = "EXSTORM.SPL"
+op = "effect_add"
+ability = 0
+opcode = 12
+target = 2
+timing = 1
+power = 10
+param2 = 0x40000
+dice_count = 20
+dice_sides = 6
+save_type = 1
+special = 256

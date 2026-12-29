@@ -1,0 +1,319 @@
+# 3. Items, spells and classes
+
+[Index](README.md) · before: [Lua reference](2-lua-reference.md) · next: [Coming from WeiDU or EEex](4-from-weidu-or-eeex.md)
+
+## Changing an item, a spell, a creature
+**Stable, from alpha.1**
+
+One `[[patch]]` is one change to one file. Two mods may change the same sword, one its price and the other its speed.
+
+<!-- from mods/examples/ex-gear/mod.toml -->
+```toml
+file = "SW1H01.ITM"
+op = "field"
+field = "price"
+value = 40
+```
+
+| `op` | Lines | What |
+|---|---|---|
+| `field` | `field`, `value` | a named field of the header |
+| `strref` | `field` or `offset`, `string` | a text field: a name of your `[strings]` |
+| `set` | `path`, `value` | any named field, also inside abilities and effects |
+| `effect_add` | the fields of an effect, below; `ability` | an effect more. `ability = 0`: of the first ability; without: while it is equipped (an item), or of the spell itself |
+| `effect_remove` | `opcode`; `ability`, or `all = true` | takes away the effects of that opcode; `all`: in every ability |
+| `ability_add` | `copy` | a copy of that ability, put last |
+| `ability_remove` | `ability` | takes one away |
+| `ability_field` | `field`, `value`; `ability` | a named field of one ability, or of all of them |
+| `write` | `offset`, `size` (1, 2 or 4), `value` | for what has no name. Offsets as in IESDP |
+
+A `path` says where, and may meet many places at once. One that meets nothing is told as a mistake.
+
+<!-- from mods/examples/dis-fireball/mod.toml -->
+```toml
+[[patch]]
+file = "SPWI304.SPL"
+op = "set"
+path = "ability[*].effect[opcode=12].dice_sides"
+value = 8
+```
+
+| `path` | Meets |
+|---|---|
+| `price` | the header |
+| `ability[0].speed` | the first ability |
+| `ability[*].range` | every ability |
+| `ability[*].effect[opcode=12].dice_sides` | the damage of every ability |
+| `effect[2].resource` | the third effect of the header; the value is a file name in quotes |
+
+### The names of the fields
+
+| File | Header |
+|---|---|
+| ITM | `name_unidentified`, `name_identified`, `flags`, `type`, `usability`, `min_level`, `min_strength`, `price`, `stack`, `lore`, `weight`, `desc_unidentified`, `desc_identified`, `enchantment`; files: `icon`, `ground_icon`, `description_icon` |
+| SPL | `name`, `name_identified`, `flags`, `type`, `school`, `level`, `desc`; file: `icon` |
+| CRE | `name`, `tooltip`, `xp_value`, `xp`, `gold`, `hp`, `hp_max`, `animation`, `metal_color`, `minor_color`, `major_color`, `skin_color`, `leather_color`, `armor_color`, `hair_color`, `ac`, `thac0`, `level1`, `str`, `dex`, `con`; files: `small_portrait`, `large_portrait`, `override_script`, `class_script`, `race_script`, `general_script`, `default_script`, `dialog` |
+
+File names (`icon` and the others after "files") are set with `set` and take a text. A spell's `school` writes the word at 0x22, which
+is the glow of the casting; the school of magic is the byte at 0x25, for `write`.
+
+| File | Ability |
+|---|---|
+| ITM | `type`, `location`, `target`, `target_count`, `range`, `speed`, `thac0_bonus`, `dice_sides`, `dice_count`, `damage_bonus`, `damage_type`, `charges`, `projectile`; file: `icon` |
+| SPL | `type`, `location`, `target`, `target_count`, `range`, `min_level`, `speed`, `projectile`; file: `icon` |
+
+An effect in a `path`: `opcode`, `target`, `power`, `param1` (or `p1`), `param2` (or `p2`), `timing`, `resist`, `duration`,
+`probability` (or `probability1`), `probability2`, `resource`, `dice_count`, `dice_sides`, `save_type`, `save_bonus`, `special`.
+
+`effect_add` takes `opcode`, `target`, `power`, `param1`, `param2`, `timing`, `resist` (1 when left out), `duration`, `probability` (100 when
+left out), `resource`, `dice_count`, `dice_sides`, `save_type`, `save_bonus`, `special`. In place of `opcode` it may say
+`effect = "name"`, an effect of your own in Lua: see `dis-mending-ring`.
+
+## A new item
+Make the file with Near Infinity or a tool of your own, put it into `files/`, and give it its texts and effects in `mod.toml`, where they
+can be read and translated:
+
+<!-- from mods/examples/ex-gear/mod.toml -->
+```toml
+file = "EXDIRK.ITM"
+op = "strref"
+field = "name_unidentified"
+string = "dirk"
+```
+
+<!-- from mods/examples/ex-gear/mod.toml -->
+```toml
+# one point of cold with each hit: on the target (2), at once and for good (timing 1), cold is 2 << 16
+[[patch]]
+file = "EXDIRK.ITM"
+op = "effect_add"
+ability = 0
+opcode = 12
+target = 2
+timing = 1
+param1 = 1
+param2 = 0x20000
+```
+
+Then it needs a place in the world. A container:
+
+<!-- from mods/examples/ex-gear/mod.toml -->
+```toml
+file = "BG3333.ARE"
+op = "area_items"
+at = "Container 1"
+add = [{ item = "EXDIRK" }]
+```
+
+From Lua, `party()[1]:give("EXDIRK")` puts one into a pack. A store has no patch yet: a whole STO file.
+
+## Upgrades of single items
+**Experimental, from alpha.7**
+
+An upgrade belongs to one sword, not to all swords of that name. It goes where the sword goes: another pack, the ground, a store and
+back, the stash, a save. The file of the item never changes. Declare it while your Lua file is read, then put it on:
+
+<!-- from mods/examples/ex-hone/rules.lua -->
+```lua
+upgrade("honed", { title = tr"honed", text = tr"honed_text", thac0 = 1, price = 100, fits = { "melee" } })
+
+local PRICE = { gold = 100 }
+
+-- the weapon in hand: what `items` says is equipped, in one of the four weapon slots
+local function in_hand(who)
+  for _, i in ipairs(who.items) do
+    if i.equipped and i.slot >= 35 and i.slot <= 38 then return i end
+  end
+end
+
+on("key", function(e)
+  if e.key ~= "u" or not e.alt then return end
+  e.cancel = true
+  local who = selected()[1]
+  local weapon = who and in_hand(who)
+  if not weapon then return end
+  local ok, why = can_upgrade(who, weapon.slot, "honed")
+  if ok then ok, why = can_pay(PRICE) end
+  if not ok then return message(why) end
+  pay(PRICE, function(paid, reason)
+    if not paid then return message(reason) end
+    upgrade_item(who, weapon.slot, "honed")
+    message(tr("done", { item = item(weapon.item).name }))
+  end)
+end)
+```
+
+The table `upgrade` takes:
+
+| Field | What |
+|---|---|
+| `title`, `text` | its line in the description of the item |
+| `rename` | the new name; `{item}` is the name before. Without one the name gets " (upgraded)" |
+| `fits` | list of `weapon`, `melee`, `ranged`, `launcher`, `ammunition`, `armor`, `shield`, `helmet`, `ring`, `amulet`, `belt`, `boots`, `cloak`, `gloves`, or numbers of item types. None: every item |
+| `most` | how often on one item (1) |
+| `group`, `needs` | only one upgrade of a group on an item; list of upgrades that must be there before |
+| `thac0`, `damage`, `dice_count`, `dice_sides`, `speed`, `range` | added to its attacks. `thac0 = 1` hits better, `speed = -1` is faster |
+| `enchantment`, `magical`, `silver`, `cold_iron` | what it can hit: a number that is added; the others `true` |
+| `armor_class` | better by so much while it is worn |
+| `weight`, `price` | added, never below 0 |
+| `equipped`, `hit` | lists of effects: while it is worn or held; with each hit. `chance`: percent |
+
+- An item takes 16 at most. The fist, conjured weapons, gold and bags take none.
+- Two items whose upgrades differ do not stack.
+- Scripts and dialogues know the item by its own name.
+- Without your mod the item is the plain one and still works. The upgrade sleeps in the save.
+- `mods/weapon-upgrade`, which comes with the engine, is a whole smith at the camp made of this.
+
+## A new spell
+A spell is an SPL file in `files/`, with its texts and effects in `mod.toml` as for an item. Name its icons `SP...`, as the game does:
+windows show others at the size of an item. To give it to somebody: a scroll, `c:learn("MYSPELL")` in Lua, or a class table.
+
+## Cantrips, and levels above the game's
+**Experimental, from alpha.7**
+
+The game has wizard levels 1 to 9 and priest levels 1 to 7. A mod may add level 0, wizard levels from 10 and priest levels from 8, up to 99.
+Say which level a spell has. The SPL file itself says wizard or priest, and needs a level the game knows.
+
+<!-- from mods/examples/ex-spells/mod.toml -->
+```toml
+[[spells]]
+file = "EXWARM"
+level = 0
+classes = ["MAGE", "SORCERER"]
+
+[[spells]]
+file = "EXSTORM"
+level = 10
+when = "high"
+```
+
+Then say who can cast on that level:
+
+<!-- from mods/examples/ex-spells/mod.toml -->
+```toml
+# cantrips at will: a mage chooses one, a second one from level 5
+[[spell_levels]]
+classes = ["MAGE", "SORCERER"]
+level = 0
+known = { 1 = 1, 5 = 2 }
+
+# a level above the game's: one place a day from class level 21, two from 24
+[[spell_levels]]
+classes = ["MAGE"]
+level = 10
+slots = { 21 = 1, 24 = 2 }
+when = "high"
+```
+
+| Key | What |
+|---|---|
+| `classes` | MAGE, SORCERER, BARD, CLERIC, DRUID, PALADIN, RANGER, SHAMAN, or a kit by the first column of KITLIST.2DA. A kit counts beside its class: the higher number wins. An INQUISITOR counts only under that name |
+| `slots` | from which level of the class: places a day. Exact: nothing more for a specialist or for wisdom |
+| `known` | from which level of the class: how many are chosen in all, at the creation and at each level |
+
+- **Level 0 without `slots` is at will**: always ready, never spent. With `slots` it is a level like the others.
+- **Two classes with the same kind of book** (a mage and sorcerer) share their cantrips: the higher number of the two.
+- **Without `known`**, priests know every spell of a level they can cast. The others learn from scrolls or from `c:learn`.
+- A level the game has cannot be declared: change its MXSPL table.
+- Several mods may use one level. Each class gets the highest number, and all the spells.
+- **Protections by level** look at the `power` of each effect, not at the level. Power 0 passes through all of them; the game's stop at 9.
+- Dispelling, magic resistance, silence and armour treat them as any spell.
+- A game that uses none of this is saved as before.
+
+## Features for Hero
+**Experimental, from alpha.7**
+
+"Hero" is a class made of features that the player buys, in percent of a fighter's experience. A mod sells more of them in `mod.toml`,
+without Lua. They stand beside those of the mod Hero, which must be switched on.
+
+<!-- from mods/examples/ex-class/mod.toml -->
+```toml
+# a ladder: one of a `group` at most, named "Ladder: step"
+[[class_features]]
+id = "ex_skin_1"
+name = "Thick skin: a little"
+price = 6
+group = "ex_skin"
+theme = "body"
+about = "Physical resistance: half a point at each level."
+gives = { grows = { physical_resistance = 50 } }
+
+[[class_features]]
+id = "ex_skin_2"
+name = "Thick skin: a lot"
+price = 11
+group = "ex_skin"
+theme = "body"
+about = "Physical resistance: one point at each level."
+gives = { grows = { physical_resistance = 100 } }
+
+[[class_features]]
+id = "ex_stories"
+name = "Old stories"
+names = { fr_FR = "Vieilles histoires" }
+price = 3
+theme = "rogue"
+about = "Six points of lore at each level."
+gives = { lore = 6 }
+```
+
+A feature may also hand out powers of the game: cells of a class table, at the levels where they stand there.
+
+<!-- from mods/examples/ex-class/mod.toml -->
+```toml
+# powers of the game: the cells of a class table, at their levels
+[[class_features]]
+id = "ex_rage"
+name = "Rage of the old stories"
+price = 8
+theme = "warrior"
+class = "FIGHTER"
+kit = "BERSERKER"
+needs = ["ex_stories"]
+powers = [{ from = "CLABFI02", spells = ["SPCL321"] }]
+```
+
+| Key | What |
+|---|---|
+| `id`, `name`, `names` | the id is kept in saves; `names` are other languages |
+| `price` | points of percent; below 0 it is a drawback |
+| `about`, `abouts` | what it does, in a sentence, and in other languages. Without: the description of its powers |
+| `theme` | where it stands: `body`, `magic`, `rogue`, `warrior`, `faith`, `nature`, `high` or `drawbacks` |
+| `advanced` | `true`: shown with the page's Advanced button |
+| `group` | one of a group at most. Names that read "Ladder: step" become a ladder. Its step of price 0 shows as taken when no other is: it must give what everybody has |
+| `family` | the first of a family costs less, by `first_less` |
+| `needs`, `without` | one of these must be bought too; these cannot be there with it |
+| `class`, `kit` | what the character counts as; `kit` by its name in KITLIST.2DA |
+| `warrior` | two features with it make the character count as a fighter |
+| `follows` | the class whose level table the experience climbs like, for these points |
+| `powers` | `from`: a class table; `spells`: which cells, or all when left out |
+| `gives` | what it writes: below |
+| `when` | an option of the mod |
+
+`gives` sets a value, adds to a list, or adds up the numbers of a table. An unknown name is refused. The names:
+
+| Name | What |
+|---|---|
+| `hit_die`, `constitution_most` | the die; most hit points a level for a high constitution (4: like a fighter) |
+| `thac0`, `thac0_a_level` | the class whose row it follows; or hundredths won at each level |
+| `saves` | each saving throw at the first level and from the 21st on |
+| `extra_attacks` | half attacks that a warrior's levels give, 0 to 2 |
+| `first_stars`, `star_every`, `most_stars`, `stars_in`, `free_stars` | proficiencies |
+| `weapons`, `armour`, `items` | the class whose weapons, whose armour, whose own items it may use |
+| `casts`, `places` | classes it has the spells of; places more or fewer at each level |
+| `skill_points`, `skills`, `growing_skills` | thief skills; classes whose skills grow by themselves |
+| `backstab`, `most_backstab` | row of BACKSTAB.2DA; the most |
+| `lore` | at each level |
+| `turns_late` | levels it turns undead late |
+| `high_level` | classes or kits whose high-level abilities it may choose |
+| `curve` | how the experience climbs: a weight for each class |
+| `barred` | what it can never use |
+| `protections` | how many magical protections may be worn together |
+| `grows` | hundredths at each level: `armour_class`, `magic_resistance`, `physical_resistance` |
+| `marks` | rules without a number |
+
+`[[class_models]]` (`id`, `name`, `names`, `features`) adds a class to start from. `[class_prices]` (`base`, `floor`, `first_less`) sets the
+prices of all; the last mod that says it wins. The whole catalogue to copy from is `gui/mods/customclass/mod.toml`.
+
+A kit in the old sense, with its own table and its line in KITLIST.2DA, can be added with `twoda_row` and whole files; its name and
+help cannot be texts of your mod yet ([page 6](6-not-supported-yet.md)).

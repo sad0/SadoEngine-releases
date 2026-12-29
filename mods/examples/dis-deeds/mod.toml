@@ -1,0 +1,32 @@
+# Sample mod with its own script condition, action and object: the companions' kills are counted, and
+# Firebead Elvenhair (AREA BG3333) has heard of the bravest of them.
+[mod]
+id = "dis-deeds"
+name = "Deeds (sample)"
+version = "1.0"
+description = "Companions' kills are counted, and Firebead Elvenhair has heard of the bravest."
+
+[lua]
+rules = ["rules.lua"]
+conditions = ["Deeds(O:Object*,I:Count*)"]
+actions = ["Praise(O:Object*,I:Xp*)"]
+objects = ["Bravest"]
+
+[strings]
+ask = "Have you heard of our deeds?"
+answer = "Who has not? The road is safer for them."
+
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_add_reply"
+state = 6
+text = "ask"
+trigger = 'Deeds(Bravest,1) !ModStat(Bravest,"dis-deeds:praised",1)'
+action = 'Praise(Bravest,50)'
+next = "deeds"
+
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_add_state"
+label = "deeds"
+text = "answer"

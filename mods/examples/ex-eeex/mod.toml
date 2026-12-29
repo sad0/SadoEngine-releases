@@ -1,0 +1,10 @@
+# Example: a small mod written for EEex, in files/M_EXKEYS.LUA, unchanged. This file is all it takes to run it here.
+[mod]
+id = "ex-eeex"
+name = "Written for EEex (example)"
+version = "1.0"
+description = "The H key heals the selected character a little, once in the game."
+category = "comfort"
+
+[lua]
+eeex = true

@@ -1,0 +1,11 @@
+# Sample native mod: adds one IF/THEN block at the bottom of BALDUR.BCS.
+[mod]
+id = "dis-hello"
+name = "Sado Engine hello (sample)"
+version = "0.1"
+description = "The party gains 1 experience point, once: it shows that mods work."
+
+[[patch]]
+file = "BALDUR.BCS"
+op = "script_bottom"
+source = "scripts/hello.baf"

@@ -1,0 +1,72 @@
+# Example: changes to an area of the game, the road before the Friendly Arm Inn. No Lua. The map editor writes the same lines.
+[mod]
+id = "ex-area"
+name = "A chest by the road (example)"
+version = "1.0"
+description = "A locked chest near the Friendly Arm Inn, with a note on the map."
+category = "quests"
+games = ["bg1"]
+
+[strings]
+note = "An old chest"
+locked = "The lock is rusty, but it holds."
+
+# a container more, with what it holds. Kind 2: a chest
+[[patch]]
+file = "BG2300.ARE"
+op = "area_add"
+list = "container"
+set = { name = "ex-area chest", kind = 2, x = 1240, y = 792, locked = true, lock = 30, lock_text = "locked" }
+shapes = { shape = [[1230, 740], [1275, 755], [1260, 790]] }
+items = [{ item = "SCRL75", identified = true }, { item = "MISC07", count = 40 }]
+
+[[patch]]
+file = "BG2300.ARE"
+op = "area_add"
+list = "note"
+set = { x = 1240, y = 760, text = "note", color = 2 }
+
+# one thing changed: named by what the game's file says of it, never by its number
+[[patch]]
+file = "BG2300.ARE"
+op = "area_set"
+list = "creature"
+at = "Tarnesh"
+of = "TARNES"
+set = { facing = 8 }
+
+# one thing taken away: there are several cows, `place` tells which
+[[patch]]
+file = "BG2300.ARE"
+op = "area_remove"
+list = "creature"
+at = "Cow"
+of = "COW"
+place = [2049, 1530]
+
+# items of a container that is there
+[[patch]]
+file = "BG2300.ARE"
+op = "area_items"
+at = "Container 1"
+add = [{ item = "POTN08" }]
+
+# nobody walks through the chest: x, y, how many cells to the right, kind of ground (0: closed)
+[[patch]]
+file = "BG2300SR.BMP"
+op = "area_cells"
+cells = [[77, 62, 3, 0], [77, 63, 3, 0], [77, 64, 2, 0]]
+
+# at night, two cells of warm light beside it: x, y, the colours from there to the right
+[[patch]]
+file = "BG2300LN.BMP"
+op = "area_light"
+lights = [[80, 64, "ffaa5af0a05a"]]
+
+# who stands behind the chest is hidden by it; the first two corners are its foot on the ground
+[[patch]]
+file = "BG2300.WED"
+op = "area_add"
+list = "wall"
+set = { has_foot = true }
+shapes = { shape = [[1230, 790], [1275, 790], [1260, 745]] }
