@@ -14,7 +14,7 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 | | State |
 |---|---|
 | **Baldur's Gate** | **Start here.** The main story has been played from Candlekeep to the end in our automated runs, with help in two fights |
-| Baldur's Gate II | Experimental. The main story has been played up to the way out of the Underdark in our automated runs. The last chapters are under way, and many side quests were not tried |
+| Baldur's Gate II | Experimental. The main story has been played up to the last fight against Irenicus in Suldanessellar in our automated runs. The end, in Hell, is under way, and many side quests were not tried |
 | Siege of Dragonspear, Throne of Bhaal | Experimental. Not played through by us |
 | The trilogy, one party from game to game | Experimental. Built from your two games, no EET needed. Keep a save from before each passage |
 | Mods | Experimental. A few were installed as a test, most were not |
