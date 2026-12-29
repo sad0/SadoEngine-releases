@@ -5,6 +5,25 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 
 **This is an alpha.** Things are missing, things are broken, and a save may not work with the next version. That is why you are here.
 
+## New in alpha.4
+**Companions**
+- They walk around the traps you have found, leave harmful clouds, and no longer walk or cast into one.
+- Out of ammunition, they say so and go on with other ammunition, or with a melee weapon. Mind your best arrows: magical ones are used too.
+- They change weapon or target when a weapon does nothing to an enemy.
+
+**Enemies**
+- One enemy AI for now: the choice of levels is gone from the options. The "Original" profile still has the game's own scripts.
+- With our AI, they no longer repeat the same special ability without pause.
+- An ally struck by a dominated companion should no longer turn against you afterwards.
+- Nobody attacks the birds and bats of the scenery any more.
+
+**Siege of Dragonspear**
+- The parade in Baldur's Gate could go on for ever after your speech, with no way to play or save. If you are stuck there, load the save: it goes on now.
+- Saving and resting work again on the Coast Way.
+- A new hero gets the weapon they are trained in, not a sling.
+
+Also: who dies right after their last words now dies properly.
+
 ## New in alpha.3
 - A scene that a character starts at the end of a dialogue is no longer lost now and then, which left the screen locked for good. It
   depended on the very moment of your last reply. If it happened to you, load the save from before: the scene plays now.
@@ -20,8 +39,9 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 | | State |
 |---|---|
 | **Baldur's Gate** | **Start here.** The main story has been played from Candlekeep to the end in our automated runs, with help in two fights |
-| Baldur's Gate II | Experimental. The main story has been played up to the last fight against Irenicus in Suldanessellar in our automated runs. The end, in Hell, is under way, and many side quests were not tried |
-| Siege of Dragonspear, Throne of Bhaal | Experimental. Not played through by us |
+| Baldur's Gate II | Experimental. The main story has been played from the first dungeon to the end in our automated runs, with help in the ambush that opens it. Many side quests were not tried |
+| Siege of Dragonspear | Experimental. Our automated run has reached the Coast Way so far |
+| Throne of Bhaal | Experimental. Not played through by us |
 | The trilogy, one party from game to game | Experimental. Built from your two games, no EET needed. Keep a save from before each passage |
 | Mods | Experimental. A few were installed as a test, most were not |
 | Multiplayer | None |
