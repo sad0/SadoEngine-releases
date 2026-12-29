@@ -5,6 +5,11 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 
 **This is an alpha.** Things are missing, things are broken, and a save may not work with the next version. That is why you are here.
 
+## New in alpha.2
+- Gaining a level after loading a save no longer doubles what spells and tomes left on a character, a loss or a bonus: one Constitution tome could
+  count 2, 4, then 8 times. **Update before you play on**: a save where something was doubled already keeps it.
+- Enemies you left behind a door no longer stop you from saving or resting in the next area.
+
 ## What to play
 | | State |
 |---|---|
@@ -26,7 +31,7 @@ the camp from the world map. The setup page of a new game can turn it off.
 report you can send.
 
 ## Start
-1. Download the archive for your system from the [releases page](https://github.com/sad0/SadoEngine-releases/releases/latest), and unpack it into a folder of its own (not the game's).
+1. Download the archive for your system from the [releases page](https://github.com/sad0/SadoEngine-releases/releases/latest), and unpack it into a folder of its own (not the game's). [Step by step](INSTALL.md)
 2. Start `sado-engine`. The program is not signed: Windows may ask before it runs it the first time.
 3. It looks for your games by itself. If it finds none, paste the path of the game's folder (Ctrl+V), or find it in the list of folders.
 
