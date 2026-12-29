@@ -5,6 +5,12 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 
 **This is an alpha.** Things are missing, things are broken, and a save may not work with the next version. That is why you are here.
 
+## New in alpha.3
+- A scene that a character starts at the end of a dialogue is no longer lost now and then, which left the screen locked for good. It
+  depended on the very moment of your last reply. If it happened to you, load the save from before: the scene plays now.
+- What you left on the ground outside no longer disappears when you save and load inside a building or a cave. It could also take what a
+  fallen companion had dropped. What is already gone in a save does not come back.
+
 ## New in alpha.2
 - Gaining a level after loading a save no longer doubles what spells and tomes left on a character, a loss or a bonus: one Constitution tome could
   count 2, 4, then 8 times. **Update before you play on**: a save where something was doubled already keeps it.
