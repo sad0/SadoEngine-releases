@@ -5,6 +5,44 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 
 **This is an alpha.** Things are missing, things are broken, and a save may not work with the next version. That is why you are here.
 
+## New in alpha.7
+**From your reports**
+- **Edit the interface**: the padlock on the screen, or the button at the top of Options > Interface. Every part of the game screen lights up.
+  Drag it, pull its corner, or click it for its own settings: size, text, rows, columns, background, shown or hidden. Undo with Ctrl+Z,
+  keep three layouts with a name, and share yours as one line of text. The dialogue window and the ground loot bar are part of it.
+- The area of a spell shows on the ground before you cast it, in red when it would touch your party.
+- Experience can be scaled from 0 to 200 %, one setting each for kills, for quests, and for spells, locks and traps (Options > Game).
+  You can change them at any time, and each save keeps its own.
+- Dropping a stack on the same item fills it, instead of swapping the two.
+- Spells can be dragged from the spell window to your own slots on the action bar.
+- The test tools give experience to the whole party. The character editor shows the names of the resistances again.
+
+**A page for mods**, from the menu and when a new game begins: tiles, a search, filters, and a button to add a mod. Each save remembers its mods.
+Three of ours are there, all off until you turn them on:
+- **Cantrips**: eight small spells for mages and priests, cast at will.
+- **Weapon Upgrade**: the forge of the camp betters a weapon you like, up to +5 as the story goes on. It takes gold, gems, sometimes
+  another magic weapon, and some days. Its prices are a first guess: tell us what you think.
+- **Hero**: a class of your own, made from what the game's classes and kits can do. Each thing you take makes the levels cost more
+  experience. Simulated melee fights set part of its prices, the rest is a first
+  guess: tell us what is too cheap.
+
+**Your characters**
+- Kits now work on characters with several classes, each with its powers and its name.
+- "No limits" has two more options: weapons learned by family, and the best class's limits for multi-class characters.
+- At creation, each ability score tells what it really gives to the class you chose.
+- At creation, the kit has its own step after the class. Characters with several classes are made there too.
+
+**Music in the menus**: a small player at the bottom left, with 29 pieces of the games.
+
+**Repairs**
+- The original's screens no longer flash between ours.
+- Shift and Alt with a click work now: ten points at a time, splitting a stack, adding a portrait to the selection, marking an item.
+- A dead companion no longer keeps the party from resting, and stays in the party when a scene clears the stage.
+- Throne of Bhaal: the pocket plane power could be refused for good after leaving the plane at the wrong instant.
+- Clicking on something to look at no longer walks the party there.
+- Spells that only touch the caster are cast at once. The Rod of Resurrection asks whom to raise.
+- Siege of Dragonspear's movies, songs and voices are found when you own the game as sold. Several of its scenes are repaired.
+
 ## New in alpha.6
 **Saving works whatever the game's folder is called.** When it had "Baldur's Gate" in its name, as the stores name it, every save was
 refused with "looks like an EE game folder". Thank you to twicetested for the report.
