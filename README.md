@@ -5,6 +5,29 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 
 **This is an alpha.** Things are missing, things are broken, and a save may not work with the next version. That is why you are here.
 
+## New in alpha.5
+**A companion could be lost for good.** Whoever was dead when the siege of Dragonspear began left the party and could not be raised any more. A few
+other scenes may have done the same. A save made after such a loss is not mended: go back to one from before.
+
+**Siege of Dragonspear: two defects that stopped the story**
+- After your companions had talked among themselves, nothing scripted happened in that area any more: no scene, no arrival, no battle. If you
+  are stuck that way, load your save: it goes on.
+- In Bridgefort, the Khalid of the first game could come in the place of Dragonspear's, and the siege went no further. **A save made after you
+  first reached Bridgefort may still bring the wrong one**: go back to a save from before you arrived there.
+- Companions you have never met now come at your party's level, as in the original.
+- A character's last words are no longer cut off and said again.
+
+**The pointer** is now shown by the system, so that it follows your mouse at once. If it looks wrong, turn off "Pointer of the system" in
+Options > Interface, and tell us.
+
+**Ctrl+F10** also switches between our interface and the original's on the title screen. Before, it did so in a game only.
+
+**Shamans** choose their new spells at a level-up; they were never offered any. One who missed some is offered them at the next level.
+
+**Enemies**
+- Those with a mind for it fight more as a group: they shield their casters, a third fighter goes round your front line, a caster with Dispel
+  Magic frees its own from your spells, and archers fall back when struck at. In our simulated fights the difference is small. Tell us how it plays.
+
 ## New in alpha.4
 **Companions**
 - They walk around the traps you have found, leave harmful clouds, and no longer walk or cast into one.
@@ -40,7 +63,7 @@ Also: who dies right after their last words now dies properly.
 |---|---|
 | **Baldur's Gate** | **Start here.** The main story has been played from Candlekeep to the end in our automated runs, with help in two fights |
 | Baldur's Gate II | Experimental. The main story has been played from the first dungeon to the end in our automated runs, with help in the ambush that opens it. Many side quests were not tried |
-| Siege of Dragonspear | Experimental. Our automated run has reached the Coast Way so far |
+| Siege of Dragonspear | Experimental. Our automated run has reached the siege of the castle so far |
 | Throne of Bhaal | Experimental. Not played through by us |
 | The trilogy, one party from game to game | Experimental. Built from your two games, no EET needed. Keep a save from before each passage |
 | Mods | Experimental. A few were installed as a test, most were not |
