@@ -161,7 +161,7 @@ quick items, 18 to 33 pack, 34 conjured weapon, 35 to 38 weapons.
 | `game.time`, `.hour`, `.day`, `.area`, `.gold`, `.reputation`, `.in_combat`, `.party_size`, `.part`, `.chapter` | read only. `time` in seconds; `part` is "bg1", "sod", "bg2" or "tob"; the chapter counts from the start of its game |
 | `global(name, scope)`, `set_global(name, value, scope)` | script variables; GLOBAL when no scope is given, or an area's name |
 | `run(actions)` | script actions, as in a BAF response, by nobody in particular |
-| `add_party_gold(amount)` | below 0 takes. **In alpha.7 an amount above 0 gives nothing**: write `run("GiveGoldForce(50)")` instead |
+| `add_party_gold(amount)` | below 0 takes. An amount above 0 gives nothing in alpha.7, where `run("GiveGoldForce(50)")` does; it works from alpha.8 |
 | `roll(count, sides, bonus)` | dice |
 | `table_value(table, row, column)` | a cell of a 2DA, as a text. Row and column by name, or by number from 0 |
 | `table_rows(table)`, `table_columns(table)` | lists of their names; nil when there is no such table |

@@ -17,7 +17,7 @@ lays the changes over the game's files each time it starts. Switch the mod off a
 file, as long as they do not change the same field.
 
 ## Stable and experimental
-Each chapter carries a label and the version it works from. This describes version **0.1.0-alpha.7**.
+Each chapter carries a label and the version it works from. This describes version **0.1.0-alpha.7**; what says "from alpha.8" comes with the version after it.
 
 - **Stable**: a mod that uses it keeps working in later versions. If it ever has to change, the release notes say so one version
   before.
@@ -27,9 +27,12 @@ Each chapter carries a label and the version it works from. This describes versi
 |---|---|---|---|
 | `mod.toml`: `[mod]`, `[strings]`, `[options]`, `when`; whole files in `files/` | stable | alpha.1 | 1 |
 | `[translations]`; tile picture, category and games | stable | alpha.7 | 1 |
+| The mod's own name, description and options in other languages; `{strref:name}` in tables, scripts and texts | stable | alpha.8 | 1 |
 | Patches of items, spells, creatures, 2DA and IDS files, texts | stable | alpha.1 | 3, 4 |
 | BAF blocks in scripts | stable | alpha.1 | 4 |
+| Items, spells and effects of a creature; `met_creatures` | experimental | alpha.8 | 3 |
 | New states and replies in dialogues | stable | alpha.1 | 5 |
+| Replies and states of the game changed or taken away; chains with branches | experimental | alpha.8 | 5 |
 | Interjections in dialogues | experimental | alpha.1 | 5 |
 | Rules in Lua: events, creatures, own effects, actions, conditions, statistics, timers | stable | alpha.1 | 2 |
 | Cantrips and spell levels above the game's | experimental | alpha.7 | 3 |
@@ -56,6 +59,8 @@ loaded and played by a test. Take one, change its `id`, and start from there.
 | `ex-days` | timers, dice, and what a mod remembers |
 | `ex-tally` | a window of its own |
 | `ex-quest` | a small quest in a dialogue |
+| `ex-talk` | a state and a reply of the game changed, a conversation with a branch |
+| `ex-wizard` | what a creature carries and knows |
 | `ex-area` | a chest, a wall, light, a creature changed |
 | `ex-eeex` | a mod written for EEex |
 | `dis-second-wind`, `dis-mending-ring`, `dis-deeds` | events; an own effect on an item; an own statistic, action, condition and object |

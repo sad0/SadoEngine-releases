@@ -2,25 +2,27 @@
 
 [Index](README.md) · before: [Interface, maps, dialogues](5-interface-maps-dialogues.md)
 
-Version 0.1.0-alpha.7. Nothing here is a promise of when. If something stops your mod, tell us: it changes the order in which we work.
+Version 0.1.0-alpha.7, and what comes with alpha.8. Nothing here is a promise of when. If something stops your mod, tell us: it changes the order in which we work.
 
 ## Texts
 
 | What | What to do today |
 |---|---|
-| Names of `[strings]` in a 2DA cell, a BAF block or an appended text. So the name and help of a new kit, or `DisplayString` in a script | in Lua `c:say(tr"name")` and `message(tr"name")` work |
+| In alpha.7: names of `[strings]` in a 2DA cell, a BAF block or an appended text | from alpha.8 `{strref:name}`, see [page 1](1-start-here.md) |
 | Sounds on your texts, and another wording for a heroine | |
-| The name and description of the mod, and the labels of its options, in other languages | write them in English |
+| In alpha.7: the name and description of the mod, and the labels of its options, in other languages | from alpha.8, see [page 1](1-start-here.md) |
 
 ## Files
 
 | What | What to do today |
 |---|---|
-| Creatures: items, spells, effects and many fields (charisma, saves, resistances, class, allegiance ...) as a patch | a whole CRE file; `write` with an offset; Lua when the creature appears |
+| Creatures: many fields (charisma, saves, resistances, class, allegiance ...) as a patch | `write` with an offset; Lua when the creature appears |
+| In alpha.7: items, spells and effects of a creature | from alpha.8, see [page 3](3-items-spells-classes.md) |
 | Stores, the world map, projectiles, EFF, VVC and INI files as patches | whole files, or `write` with an offset. Two mods that bring the same store clash |
 | 2DA: a new column, a row taken away | a whole file |
 | Taking a block out of a script, or changing one in the middle | a block at the top that comes before it |
-| Changing or removing a reply, a text or a trigger of a dialogue; conditions on single lines of an interjection | a new reply beside it |
+| In alpha.7: changing or removing a reply, a text or a trigger of a dialogue; conditions on single lines | from alpha.8, see [page 5](5-interface-maps-dialogues.md) |
+| A reply put between two others of the game | at the top or the bottom |
 | PNG portraits, films and music in `files/` | portraits as BMP |
 | Files in subfolders of `files/` | put them directly into `files/` |
 
@@ -54,9 +56,11 @@ Version 0.1.0-alpha.7. Nothing here is a promise of when. If something stops you
 
 | What | What to do today |
 |---|---|
-| `.tp2`, `.d` and `.tra` files read as they are; a WeiDU mod added on the mods page | install it into the game with WeiDU, or `mods convert` |
+| `.tp2`, `.d` and `.tra` files read as they are | install the mod into the game with WeiDU, or convert it ([page 4](4-from-weidu-or-eeex.md)) |
+| In alpha.7: a WeiDU mod added on the mods page | from alpha.8 the page converts it |
+| Converting a component that asks questions while it installs | install it into the game with WeiDU |
 | `mods convert` on Windows; texts inside scripts and tables of a converted mod | see [page 4](4-from-weidu-or-eeex.md) |
-| EEex: menus, action bar, options page, opcode 400 | the engine's own windows |
+| EEex: menus and .menu files, opcode 400; until alpha.8 also the action bar and the options page | the engine's own windows |
 
 ## Never
 The memory or machine code of the original program, pointers, files outside the mod, starting programs, the network. A mod from a stranger

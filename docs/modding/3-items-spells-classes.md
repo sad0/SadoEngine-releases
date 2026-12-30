@@ -51,11 +51,11 @@ value = 8
 | File | Header |
 |---|---|
 | ITM | `name_unidentified`, `name_identified`, `flags`, `type`, `usability`, `min_level`, `min_strength`, `price`, `stack`, `lore`, `weight`, `desc_unidentified`, `desc_identified`, `enchantment`; files: `icon`, `ground_icon`, `description_icon` |
-| SPL | `name`, `name_identified`, `flags`, `type`, `school`, `level`, `desc`; file: `icon` |
+| SPL | `name`, `name_identified`, `flags`, `type`, `casting_glow`, `school`, `level`, `desc`; file: `icon` |
 | CRE | `name`, `tooltip`, `xp_value`, `xp`, `gold`, `hp`, `hp_max`, `animation`, `metal_color`, `minor_color`, `major_color`, `skin_color`, `leather_color`, `armor_color`, `hair_color`, `ac`, `thac0`, `level1`, `str`, `dex`, `con`; files: `small_portrait`, `large_portrait`, `override_script`, `class_script`, `race_script`, `general_script`, `default_script`, `dialog` |
 
-File names (`icon` and the others after "files") are set with `set` and take a text. A spell's `school` writes the word at 0x22, which
-is the glow of the casting; the school of magic is the byte at 0x25, for `write`.
+File names (`icon` and the others after "files") are set with `set` and take a text. **From alpha.8** a spell's `school` is
+its school of magic (the byte at 0x25), and `casting_glow` the glow of the casting (the word at 0x22). In alpha.7 `school` wrote the glow.
 
 | File | Ability |
 |---|---|
@@ -68,6 +68,46 @@ An effect in a `path`: `opcode`, `target`, `power`, `param1` (or `p1`), `param2`
 `effect_add` takes `opcode`, `target`, `power`, `param1`, `param2`, `timing`, `resist` (1 when left out), `duration`, `probability` (100 when
 left out), `resource`, `dice_count`, `dice_sides`, `save_type`, `save_bonus`, `special`. In place of `opcode` it may say
 `effect = "name"`, an effect of your own in Lua: see `dis-mending-ring`.
+
+## What a creature carries and knows
+**Experimental, from alpha.8**
+
+<!-- from mods/examples/ex-wizard/mod.toml -->
+```toml
+[[patch]]
+file = "FIREBE.CRE"
+op = "item_add"
+item = "POTN08"
+count = 3
+slot = "quick1"
+identified = true
+
+[[patch]]
+file = "FIREBE.CRE"
+op = "spell_set"
+spell = "SPWI304"
+memorized = 2
+```
+
+| `op` | Lines | What |
+|---|---|---|
+| `item_add` | `item`; `slot`, `count`, `charges2`, `charges3`, `identified`, `unstealable`, `stolen`, `undroppable` | without `slot` into the backpack; what lies in the slot goes there too |
+| `item_set` | `item`; `to`, and the lines above; `all` | the first of that name, or `all = true`. `to` puts another item in its place |
+| `item_remove` | `item`; `all` | |
+| `spell_add` | `spell`; `memorized`, `known`, `kind`, `level` | known, and ready that many times. `known = false`: only ready |
+| `spell_set` | `spell`; `memorized`, `to`, `level` | |
+| `spell_remove` | `spell`; `known`, `memorized` | both, unless one of them is `false` |
+| `effect_add`, `effect_remove` | as for items, without `ability` | `first = true` puts a new effect before those there are |
+
+Slots: `helmet`, `armor`, `shield`, `gloves`, `ring_left`, `ring_right`, `amulet`, `belt`, `boots`, `weapon1` to `weapon4`, `quiver1` to `quiver4`,
+`cloak`, `quick1` to `quick3`. A spell named like the game's (SPWI304) needs no `kind` and `level`; another says `kind = "wizard"`, `"priest"`
+or `"innate"`, and its level. `set` reaches the effects a creature has: `path = "effect[opcode=30].param1"`.
+
+**Creatures a game has met already.** A save keeps every creature the party has met, so your changes reach only the others. With
+`met_creatures = true` in `[mod]` they reach the met ones too, once in each game. What was played stays: an item stolen, sold, dropped or used
+does not come back, nobody is healed or raised, the dead get nothing, and a number changes only where it is still the one of the file.
+This is for patches, not for whole CRE files; a later version of your mod is not given a second time; and a save of alpha.7 or
+older that had your mod on is left alone.
 
 ## A new item
 Make the file with Near Infinity or a tool of your own, put it into `files/`, and give it its texts and effects in `mod.toml`, where they

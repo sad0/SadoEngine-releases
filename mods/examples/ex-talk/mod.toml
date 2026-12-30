@@ -1,0 +1,57 @@
+# Example: a state and a reply of the game changed, and a conversation with a branch. No Lua.
+# States and replies are numbers from 0 in the game's own file, whatever other mods add or take away.
+[mod]
+id = "ex-talk"
+name = "More to say (example)"
+version = "1.0"
+description = "Firebead Elvenhair, in Beregost, tells how he came by his books. Imoen has a word to add."
+category = "quests"
+games = ["bg1"]
+
+[strings]
+greets = "Ah, a visitor. Mind the pile on the left, it leans."
+farewell = "I will let you read."
+ask = "Where do all these books come from?"
+story = "From wagons, attics, and once from a well. People throw away the strangest things."
+imoen = "A well? Did it have a good ending?"
+answer = "Damp, child. Very damp."
+offer = "Bring me one that I do not have, and we shall talk again."
+
+[translations.fr_FR]
+mod_name = "Encore un mot (exemple)"
+mod_description = "Firebead Elvenhair, à Beregost, raconte d'où viennent ses livres. Imoen a son mot à dire."
+
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_set_state"
+state = 6
+text = "greets"
+
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_set_reply"
+state = 6
+reply = 0
+text = "farewell"
+
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_add_reply"
+state = 6
+top = true
+text = "ask"
+next = "story"
+
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_chain"
+label = "story"
+lines = [
+  { dlg = "FIREBE", text = "story" },
+  { trigger = 'InParty("IMOEN2")', lines = [
+    { dlg = "IMOEN2J", text = "imoen" },
+    { dlg = "FIREBE", text = "answer", action = 'SetGlobal("EX_WELL","GLOBAL",1)' },
+  ] },
+  { dlg = "FIREBE", text = "offer" },
+]
+next = "exit"

@@ -5,6 +5,30 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 
 **This is an alpha.** Things are missing, things are broken, and a save may not work with the next version. That is why you are here.
 
+## New in alpha.8
+**Mods made for WeiDU, from the mods page.** Add the mod's folder or .zip. The game tells you that the mod's own installer has to run, and asks first.
+You choose the language and the components, and get one tile with a switch for each component. The work is done in a copy of your game, which is
+deleted afterwards: your game is not changed.
+- This is new, and **no mod can be promised**. The tile lists what could not be converted. Components that ask questions while they install are left out.
+- The copy needs room on the disk: about 5 GB for Baldur's Gate, more for a trilogy; less when your disk can share files.
+- Siege of Dragonspear is opened up in that copy, so you need no DLC Merger or Modmerge first. Components that ask for EEex are left out.
+- Tried in part, on Linux: Tweaks Anthology (13 of 15 components), BG1 NPC Project (all 8; 694 of its lines have their text but not their voice),
+  Item Revisions on Baldur's Gate II (9; some items may differ from the original mod), Artisan's Kitpack (11 of 12), Skills and Abilities (9 of 16,
+  the others mostly ask for EEex). The first four start, save and load. Nobody has played through any of them here yet.
+- A big mod takes a while: count several minutes, more on a busy computer.
+- On Windows we only tried it through Wine, with a small mod of our own: tell us how it goes on yours.
+
+**Mods made for EEex**, a first part: the game actions they add to a class or kit (Find Traps, Stealth...) come to the action bar. Windows and buttons they draw
+themselves do not show, so a mod that is itself a window, such as BuffBot or Bubb's Spell Menu, is of no use here yet. The settings of published mods
+do not show yet either: we tried with BuffBot, and the repair comes in alpha.9.
+
+**Repairs**
+- The message box says why a spell was refused: during a fight, indoors, and so on. Before, the button did nothing.
+- A double click on armour in the bag puts it on and leaves it on.
+- The temple's page shows who is being healed, with the hit points.
+
+**For modders**: replies can be changed or removed, conversations can have branches, and creatures' items, spells and effects can be edited. See the modding pages.
+
 ## New in alpha.7
 **From your reports**
 - **Edit the interface**: the padlock on the screen, or the button at the top of Options > Interface. Every part of the game screen lights up.

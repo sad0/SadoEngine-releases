@@ -71,6 +71,8 @@ file of the game, prefer a patch: a whole file throws away what other mods chang
 | `description` | what it does, in a sentence or two |
 | `category` | `items`, `spells`, `quests`, `companions`, `rules`, `interface` or `comfort`; the page filters by it. Anything else counts as "Other" |
 | `games` | the parts of the saga it is for: `["bg1", "sod", "bg2"]`. Its tile is grey in a game that has none of them. Left out: all |
+| `texts_in` | whole text files of your `files/` in which `{strref:name}` stands for a text, from alpha.8: below |
+| `met_creatures` | `true`: changes to creatures also reach those a save has met, from alpha.8: [3](3-items-spells-classes.md) |
 | `picture` | a .png or .jpg of the mod, at most 4 MB. The middle is shown, 16:9; 640x360 is enough. Without one the page draws your initials |
 
 The other parts of the file:
@@ -104,9 +106,14 @@ dirk = "Dague"
 frost_dirk = "Dague de l'hiver"
 ```
 
-A name of `[strings]` works in the text fields of items, spells and creatures, in dialogues and in areas; in Lua it is `tr"name"`. It
-does **not** work yet in a 2DA cell, in a BAF block or in an appended text. The name and description of the mod itself, and the labels
-of its options, are shown as written.
+A name of `[strings]` works in the text fields of items, spells and creatures, in dialogues and in areas; in Lua it is `tr"name"`.
+
+**From alpha.8** `{strref:name}` stands for the number of a text in a 2DA value, in a BAF block and in an appended text; in a whole text file
+of `files/` too, when `texts_in` in `[mod]` names that file, as in `texts_in = ["MYKIT.2DA"]`.
+
+**From alpha.8** the mod itself speaks the player's language: under `[translations.fr_FR]`, `mod_name` and `mod_description` stand for the
+name and description of `[mod]`, `option_light` for the label of the option `light`, `option_price_steep` for its choice `steep`. In alpha.7
+they are shown as written.
 
 ## Options
 <!-- from mods/examples/ex-gear/mod.toml -->

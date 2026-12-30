@@ -185,7 +185,7 @@ Two mods may add things to one area and change different fields of one creature.
 not been; its walls and its ground change at once. A whole new area is a set of files: ARE, WED, TIS or PVRZ and its BMPs in `files/`.
 
 ## Dialogues
-**States and replies: stable, from alpha.1. Interjections: experimental, from alpha.1**
+**States and replies: stable, from alpha.1. Interjections: experimental, from alpha.1. Changes and chains: experimental, from alpha.8**
 
 A new state has a `label` of yours, unique in the mod. `next` leads to a label, to a state number of the game, to `"OTHER/12"` in another
 dialogue, or ends the talk when it is left out or `"exit"`.
@@ -223,8 +223,12 @@ text = "asks"
 | `op` | Lines |
 |---|---|
 | `dlg_add_reply` | `state` (a number, or a label), `top = true` to put it first, and a reply |
-| `dlg_add_state` | `label`, `text`, `trigger`, and its `[[patch.replies]]` |
-| `dlg_interject` | `state`, `global`, `trigger`, `lines` (each `dlg` and `text`), `copy_trans`, `next` |
+| `dlg_add_state` | `label`, `text`, `trigger`, and its `[[patch.replies]]`; from alpha.8 `weight` |
+| `dlg_interject` | `state`, `global`, `trigger`, `lines` (each `dlg` and `text`), `copy_trans`, `next`; from alpha.8 `replies`, `keep_actions`, `enter_anywhere` |
+| `dlg_set_reply` | from alpha.8: `state`, `reply`, and what changes; `clear` |
+| `dlg_remove_reply` | from alpha.8: `state`, `reply` |
+| `dlg_set_state` | from alpha.8: `state`, and `text`, `trigger`, `weight`; `clear` |
+| `dlg_chain` | from alpha.8: `label`, `trigger`, `weight`, `lines`; `next`, `replies` or `copy` |
 
 A reply takes `text`, `trigger`, `action`, `journal`, `next`, `flags`. Texts are names of `[strings]`, or a number of the game's own texts. Triggers and
 actions are written as in a .d file.
@@ -242,7 +246,57 @@ trigger = 'InParty("IMOEN2")'
 lines = [{ dlg = "IMOEN2J", text = "imoen" }, { dlg = "FIREBE", text = "firebead" }]
 ```
 
-Existing replies and triggers cannot be changed or taken away yet.
+### Changing what is there
+**Experimental, from alpha.8**
+
+State and reply are numbers from 0 in the game's own file, whatever other mods add or take away. So mods work in any order.
+
+<!-- from mods/examples/ex-talk/mod.toml -->
+```toml
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_set_state"
+state = 6
+text = "greets"
+
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_set_reply"
+state = 6
+reply = 0
+text = "farewell"
+```
+
+Only what you write changes; `clear = ["trigger"]` takes something off (`text`, `trigger`, `action`, `journal`). When two mods change the same
+thing of one reply, the later one wins and both tiles say so. Of the states whose trigger holds, the one with the smallest `weight` speaks;
+the game's own count from 0.
+
+### Conversations with branches
+**Experimental, from alpha.8**
+
+`dlg_chain` begins a conversation at a state of your own. A line with a `trigger` is said only when that holds. A line with `lines` and no
+text is a branch: its trigger holds for all the lines in it.
+
+<!-- from mods/examples/ex-talk/mod.toml -->
+```toml
+[[patch]]
+file = "FIREBE.DLG"
+op = "dlg_chain"
+label = "story"
+lines = [
+  { dlg = "FIREBE", text = "story" },
+  { trigger = 'InParty("IMOEN2")', lines = [
+    { dlg = "IMOEN2J", text = "imoen" },
+    { dlg = "FIREBE", text = "answer", action = 'SetGlobal("EX_WELL","GLOBAL",1)' },
+  ] },
+  { dlg = "FIREBE", text = "offer" },
+]
+next = "exit"
+```
+
+At the end come `replies`, or `next`, or with `copy = "OTHER/3"` the replies of that state. The lines of `dlg_interject` may have triggers and
+branches too. `keep_actions = true` leaves what the state's replies do to its own speaker, `enter_anywhere = true` lets the talk begin with a
+later line when the trigger of the first does not hold.
 
 ## Quests
 A quest is variables, replies and journal entries. `journal` on a reply writes the entry; `flags` says where it goes: 64 an open quest, 128

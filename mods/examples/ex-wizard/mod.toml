@@ -1,0 +1,24 @@
+# Example: what a creature carries and knows. No Lua.
+# Without met_creatures only a game in which the party has not met him yet would see it.
+[mod]
+id = "ex-wizard"
+name = "A careful wizard (example)"
+version = "1.0"
+description = "Firebead Elvenhair keeps three healing potions at hand, and has Fireball ready twice."
+category = "spells"
+games = ["bg1"]
+met_creatures = true
+
+[[patch]]
+file = "FIREBE.CRE"
+op = "item_add"
+item = "POTN08"
+count = 3
+slot = "quick1"
+identified = true
+
+[[patch]]
+file = "FIREBE.CRE"
+op = "spell_set"
+spell = "SPWI304"
+memorized = 2

@@ -21,18 +21,22 @@
 | `LPF DELETE_EFFECT` | `op = "effect_remove"` |
 | `LPF ALTER_EFFECT` | `op = "set"` with `ability[*].effect[opcode=N].field` |
 | `ADD_STORE_ITEM` | not yet: a whole STO file |
-| `ADD_CRE_ITEM`, `ADD_MEMORIZED_SPELL` | not yet as a patch: a whole CRE file, or Lua on `creature_created` |
+| `ADD_CRE_ITEM`, `REPLACE_CRE_ITEM`, `REMOVE_CRE_ITEM` | from alpha.8: `op = "item_add"`, `"item_set"`, `"item_remove"` |
+| `ADD_KNOWN_SPELL`, `ADD_MEMORIZED_SPELL` | from alpha.8: `op = "spell_add"` |
 | `SET_2DA_ENTRY` | `op = "twoda_set"`: `row`, `col`, `value` |
 | `APPEND` a row to a 2DA | `op = "twoda_row"`: `row`, `values` |
 | `APPEND` to an IDS file | `op = "ids_add"`: `value`, `name` |
 | `APPEND` any other text file | `op = "append"`: `text` |
 | `EXTEND_TOP`, `EXTEND_BOTTOM` | `op = "script_top"`, `"script_bottom"`: `baf`, or `source` for a file of the mod |
-| `ADD_KIT` | `twoda_row` for each table; without texts of your own yet |
+| `ADD_KIT` | `twoda_row` for each table; your texts as `{strref:name}` from alpha.8 |
 | `ADD_SPELL` | the file in `files/`, `ids_add` on SPELL.IDS |
 | `EXTEND_BOTTOM` in a .d file | `op = "dlg_add_reply"` |
 | `APPEND` states in a .d file | `op = "dlg_add_state"` |
 | `INTERJECT_COPY_TRANS`, `INTERJECT` | `op = "dlg_interject"`, with `copy_trans = true` or `false` |
-| `REPLACE`, `ALTER_TRANS`, `ADD_TRANS_TRIGGER` | not yet |
+| `ALTER_TRANS`, `ADD_TRANS_TRIGGER`, `ADD_TRANS_ACTION` | from alpha.8: `op = "dlg_set_reply"`, `"dlg_remove_reply"`; you give the whole trigger or action |
+| `REPLACE_SAY`, `REPLACE_STATE_TRIGGER`, `SET_WEIGHT` | from alpha.8: `op = "dlg_set_state"` |
+| `CHAIN` | from alpha.8: `op = "dlg_chain"` |
+| `INTERJECT_COPY_TRANS2`, `3`, `4` | from alpha.8: `keep_actions`, `enter_anywhere`, both |
 | `ADD_AREA_...`, `fj_are_structure` | `op = "area_add"`, `"area_set"`, `"area_remove"`, `"area_items"` |
 | components, `ASK_EVERY_COMPONENT` | `[options]` and `when`, or two mods |
 | `REQUIRE_COMPONENT`, `FORBID_COMPONENT` | not yet: say it in the description |
@@ -78,26 +82,39 @@ They are part of the game's folder, and the engine reads that folder: its `overr
 game as always, before you play. How well each mod plays depends on what it does; tell us what does not. Everything on the mods page
 is laid over it.
 
-The mods page refuses a WeiDU mod and says so: it has no `mod.toml`.
+In alpha.7 the mods page refuses a WeiDU mod and says so: it has no `mod.toml`. From alpha.8 it can convert one.
 
 ## Turning a WeiDU mod into one of ours
 **Experimental, from alpha.1**
+
+From alpha.8 a player can do it on the mods page: "Add a mod...", the folder or .zip with the `.tp2`, "Convert it...". WeiDU comes with the
+engine. The player is asked first, because your mod's installer runs on their computer; then they choose language and components. The
+result is one tile, off at first, with a switch for each component. What this means for your mod:
+- A component that asks a question while it installs (`READLN`) cannot be converted. Offer the choices as subcomponents.
+- `REQUIRE_COMPONENT` and `FORBID_COMPONENT` between your components are followed by the switches.
+- When a component changes what an earlier one made, switching the earlier one off needs a new conversion. The page says so.
+- The packed Siege of Dragonspear of the Steam, GOG and Beamdog games lies open in that copy: your mod sees one game, as after DLC Merger.
+- EEex is not there. A component that requires it is left out, and the page says so.
+- Give the mod's name, author and version in `<mod>.ini` or in the tp2: the tile shows them.
+
+The same from the command line, for one component or several (`--component 0,10,20`, from alpha.8):
 
 ```text
 sado-engine mods convert <mod folder> --tp2 setup-mymod.tp2 --component 0 --game <game folder> --out my-mod --weidu <weidu program>
 ```
 
-It copies the game, installs that one component into the copy with WeiDU, compares, and writes a mod with patches, texts and files. Your
+It copies the game, installs the component into the copy with WeiDU, compares, and writes a mod with patches, texts and files. Your
 game is not touched. Then it checks its own work: with the mod, the game must give the files WeiDU gave. More options: `--id`, `--lang en_US`,
 `--work <folder>` for the copy, `--keep` to keep it.
 
 Know before you share the result:
-- One component at a time, as it installs on **that** game with **those** answers.
-- Effects and abilities added or taken away, creatures beyond their header, and formats without a patch come as whole files.
+- The components as they install on **that** game with **those** answers.
+- Effects and abilities of items and spells added or taken away, and formats without a patch, come as whole files. Creatures beyond their
+  header and changed replies do too in alpha.7; from alpha.8 they are patches where a patch can say it.
 - Changed texts of the game and removed files are left out, with a note.
-- **Texts inside scripts, 2DA cells and whole files keep WeiDU's numbers.** They are right while the mod is alone, and may show the
-  wrong text beside another mod. Read these places through and use `[strings]` where you can.
-- It does not work on Windows yet.
+- **In alpha.7, texts inside scripts, 2DA cells and whole files keep WeiDU's numbers.** They are right while the mod is alone, and may show
+  the wrong text beside another mod. From alpha.8 they are named like all others: convert the mod again.
+- In alpha.7 it does not work on Windows. From alpha.8 it does: tried with the Windows program under Wine, not yet on a real Windows.
 - Convert your own mods, or ask their author. A converted mod is still the author's work.
 
 ## Mods for EEex
@@ -115,7 +132,8 @@ It lists the names that work, those accepted without effect, those not here yet,
 | It says | It means |
 |---|---|
 | "Everything it uses is there: it should work." | try it |
-| "Its rules work. Its own buttons and windows do not show here." | menus, action bar or options page are used |
+| "Its rules, settings and buttons work. The windows it draws by hand do not show here." | from alpha.8: its options and its action bar buttons are in our interface, its .menu files do nothing |
+| "Its rules work. The windows it draws by hand do not show here." | the same, for a mod without settings or buttons |
 | "It asks for things this program does not have yet..." | those parts are switched off when they run; the rest works |
 | "Parts of it change or read the original program's own memory..." | those parts can never work here, and probably the mod as a whole |
 | "It does not use EEex: nothing here stands in its way." | |
@@ -157,7 +175,8 @@ first. From a terminal: `sado-engine play --eeex`.
 | | |
 |---|---|
 | **Works** | creatures and their statistics, `applyEffect`, opcodes 401, 402 and 403, `EEex_LuaTrigger`, `EEex_LuaAction`, `EEex_LuaObject`, `EEex_Target`, the `EEex_...SpellObjectOffset` actions, variables, tables and IDS lists, listeners of keys, actions and loads, data kept with a save, the hotkey list |
-| **Accepted, does nothing** | menus, the action bar, EEex's options page |
+| **In our interface** (from alpha.8, experimental) | `EEex_Options_*` settings: page "Settings of mods" of the options, while a game is played. `EEex_Actionbar_*`: a game button set or greyed by the mod. In alpha.8, settings registered from a "menu file loaded" listener, as BuffBot does, do not show yet |
+| **Accepted, does nothing** | `EEex_Menu_*` and .menu files |
 | **Never** | reading or writing memory, machine code, hooks, pointers |
 | **Not there** | opcode 400 |
 
