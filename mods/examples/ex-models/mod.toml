@@ -1,0 +1,37 @@
+# A character drawn in three dimensions: a mannequin of boxes in place of a human man without armour. Its files are
+# made by a script of ours; yours come out of any program that writes glTF, such as Blender.
+[mod]
+id = "ex-models"
+name = "Example: a mannequin"
+version = "1.0"
+description = "Human men without armour are drawn as mannequins of boxes, when what they carry has a model too."
+category = "interface"
+
+[options.painted]
+label = "Painted look"
+default = true
+
+[options.outline]
+label = "Thin outline"
+default = true
+
+[models]
+painted = "painted"
+outline = "outline"
+
+[[models.body]]
+file = "models/body.glb"
+sprites = ["CHMB1", "CHMC1", "CHMF1", "CHMT1", "CHMW1"]
+
+# long sword, bastard sword, short sword, dagger: the two letters of the item's look when worn
+[[models.weapon]]
+file = "models/sword.glb"
+codes = ["S1", "S0", "SS", "DD"]
+
+[[models.shield]]
+file = "models/shield.glb"
+codes = ["D1", "D2", "D3", "D4"]
+
+# (no codes: every helmet)
+[[models.helmet]]
+file = "models/helmet.glb"

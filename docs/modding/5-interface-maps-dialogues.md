@@ -103,6 +103,51 @@ a folder `Documents/Sado Engine/gui/skins/<name>` with a `theme.lua` and its PNG
 `Dissident GUI`. Start from `gui/theme.lua` and `gui/skins/sado` beside the program. It is read again while the game runs. A mod cannot
 bring a skin yet.
 
+## Characters in three dimensions
+A mod can draw characters as 3D models in place of their sprites. Only the picture changes: who hits, when and how hard stays
+the same. This part is experimental.
+
+`[models]` in `mod.toml` says which sprite, weapon, shield and helmet has which model:
+
+<!-- from mods/examples/ex-models/mod.toml -->
+```toml
+[models]
+painted = "painted"
+outline = "outline"
+
+[[models.body]]
+file = "models/body.glb"
+sprites = ["CHMB1", "CHMC1", "CHMF1", "CHMT1", "CHMW1"]
+
+# long sword, bastard sword, short sword, dagger: the two letters of the item's look when worn
+[[models.weapon]]
+file = "models/sword.glb"
+codes = ["S1", "S0", "SS", "DD"]
+```
+
+- `sprites`: the first letters of the sprite's files. The longest match wins, then the last one said, then the mod lower in the list.
+- `[[models.shield]]` takes `file` and `codes` too. `[[models.helmet]]` without `codes` is for every helmet; `bone` is what it sits on (`head`).
+- `clips = "heavy"` on a weapon gives it motions of its own (below). Each entry can have a `when`.
+- `painted` (a few calm tones, as with a brush) and `outline` (a thin line around): true, false, or the name of an option. Left out: true.
+
+**All or nothing**: when one thing a character wears or holds has no model, the whole character keeps its sprite. So does one whose file is
+missing or broken: the mods page and the log say which and why.
+
+**The files** are glTF 2.0, `.glb` or `.gltf`, as Blender writes them. One unit is a metre, the figure stands on the origin and looks along +z.
+
+- A body: meshes with a skin (118 joints at most) and motions named `stand` (the only one required), `ready`, `walk`, `attack`, `attack2`, `attack3`, `shoot`,
+  `damage`, `die`, `getup`, `conjure`, `cast`. They stay on the spot. The blow lands about half way.
+- A motion for one way of fighting has it in front: `two:attack` (two hands), `bow:`, `crossbow:`, `sling:`, `shield:`, or the name in `clips`.
+- Joints named `held_r`, `held_l`, `bow` and `shield` carry the things. A weapon points along +y with the hand at the origin; a shield looks along +z;
+  an arrow flies along +x. A helmet lies where it sits on the body at rest.
+- Parts of a weapon that move have a joint `tip`, `cord`, `nock` or `arrow`, and the body moves the joint of that name (`tip_r`, `cord_r`, `nock`, `arrow`).
+- Coarser meshes for when the player is far: the same name with `_lod1`, `_lod2`, `_lod3` at the end.
+- Colours: a material has its own colour or picture. With a custom property `colors` (`metal`, `minor`, `major`, `skin`, `leather`, `armor`, `hair`) it
+  takes the character's. With up to three of them and a picture, red, green and blue say how much of each, and alpha is light and dark.
+- Limits: 64 MB and one picture a file, 2 million corners, 60 seconds a motion.
+
+Give away only models whose licence lets you, and name their authors.
+
 ## Changing an area
 **Experimental, from alpha.2**
 

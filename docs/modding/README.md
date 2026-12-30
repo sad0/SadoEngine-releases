@@ -17,7 +17,7 @@ lays the changes over the game's files each time it starts. Switch the mod off a
 file, as long as they do not change the same field.
 
 ## Stable and experimental
-Each chapter carries a label and the version it works from. This describes version **0.1.0-alpha.7**; what says "from alpha.8" comes with the version after it.
+Each chapter carries a label and the version it works from. This describes version **0.1.0-alpha.9**.
 
 - **Stable**: a mod that uses it keeps working in later versions. If it ever has to change, the release notes say so one version
   before.
@@ -41,6 +41,7 @@ Each chapter carries a label and the version it works from. This describes versi
 | Changes to areas, and the map editor | experimental | alpha.2 | 5 |
 | Windows and add-ons in Lua | experimental | alpha.1 | 5 |
 | Skins and themes | experimental | alpha.1 | 5 |
+| Characters in three dimensions | experimental | alpha.9 | 5 |
 | Mods written for EEex | experimental | alpha.1 | 4 |
 | `mods check` | stable | alpha.1 | 4 |
 | `mods convert` | experimental | alpha.1 | 4 |
@@ -62,6 +63,7 @@ loaded and played by a test. Take one, change its `id`, and start from there.
 | `ex-talk` | a state and a reply of the game changed, a conversation with a branch |
 | `ex-wizard` | what a creature carries and knows |
 | `ex-area` | a chest, a wall, light, a creature changed |
+| `ex-models` | a character in three dimensions |
 | `ex-eeex` | a mod written for EEex |
 | `dis-second-wind`, `dis-mending-ring`, `dis-deeds` | events; an own effect on an item; an own statistic, action, condition and object |
 | `dis-chat`, `dis-fireball`, `dis-hello` | an interjection; one spell by its fields; a block in a script |

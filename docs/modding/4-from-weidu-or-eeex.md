@@ -169,6 +169,9 @@ EEex_Key_AddPressedListener(function(key)
 end)
 ```
 
+The installer of many such mods asks for EEex and refuses a game without it. "Convert it..." then says so, with the installer's reason:
+install EEex and the mod into the game's folder with WeiDU instead.
+
 Mods for EEex that WeiDU put into the game's folder have one tile on the mods page, "Mods made for EEex": all of them or none, off at
 first. From a terminal: `sado-engine play --eeex`.
 
@@ -176,7 +179,7 @@ first. From a terminal: `sado-engine play --eeex`.
 |---|---|
 | **Works** | creatures and their statistics, `applyEffect`, opcodes 401, 402 and 403, `EEex_LuaTrigger`, `EEex_LuaAction`, `EEex_LuaObject`, `EEex_Target`, the `EEex_...SpellObjectOffset` actions, variables, tables and IDS lists, listeners of keys, actions and loads, data kept with a save, the hotkey list |
 | **In our interface** (from alpha.8, experimental) | `EEex_Options_*` settings: page "Settings of mods" of the options, while a game is played. `EEex_Actionbar_*`: a game button set or greyed by the mod. In alpha.8, settings registered from a "menu file loaded" listener, as BuffBot does, do not show yet |
-| **Accepted, does nothing** | `EEex_Menu_*` and .menu files |
+| **Accepted, does nothing** | `EEex_Menu_*` and .menu files, and so the buttons a mod draws beside the action bar. From alpha.9 the listeners `EEex_Menu_AddMainFileLoadedListener` and `EEex_Menu_AddAfterMainFileLoadedListener` are called once, when the files of all mods are read |
 | **Never** | reading or writing memory, machine code, hooks, pointers |
 | **Not there** | opcode 400 |
 

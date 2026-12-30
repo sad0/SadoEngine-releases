@@ -5,6 +5,30 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 
 **This is an alpha.** Things are missing, things are broken, and a save may not work with the next version. That is why you are here.
 
+## New in alpha.9
+**From your reports**
+- Making a character: going back no longer adds spells or locks the ones you picked. The racial enemy is asked again too.
+- Shamans choose a cantrip, with the Cantrips mod on.
+- The spell window opens on a book the character has, instead of an empty page.
+- The difficulty chosen on the first page is still there on the last one.
+- Hero: the most stars you bought for a weapon holds, whatever the other options say.
+- The Shamanic Dance has its own icon, and starts the dance instead of a song.
+- A "Tactics" button on the character page leads to the rules of the companions' AI, the hero's included: "heal anyone below 25 %", for example.
+- **Reveal Details** (Options > Interface) keeps names and outlines shown, as when you hold Tab. It can have a key.
+
+**Repairs**
+- Throne of Bhaal: diving into a pool of Abazigal's lair could leave you without interface for good. Other scenes written the same way could too.
+- Throne of Bhaal: the pools of Abazigal's lair lead where they should. The mad wizard's laboratory could not be entered at all.
+- Armour put on or taken off shows at once, instead of after the next load.
+- Companions no longer walk into lava by themselves. With "Avoid Found Traps", the party also walks around it when there is another way.
+- Companions give up an enemy they can see but not reach, and take another. An attack you ordered is never given up.
+- Mods made for EEex: the settings of published mods such as BuffBot show in the options. Their windows still do not.
+- Mods converted from WeiDU: the texts in their Lua files are right, and so are tables with several rows of one name. In alpha.8 this put the
+  weapon proficiencies of Skills and Abilities wrong: **convert that mod again**.
+- Converting a mod with many dialogues takes much less time.
+
+**For modders**: a mod can bring 3D models for characters (experimental). See the modding pages.
+
 ## New in alpha.8
 **Mods made for WeiDU, from the mods page.** Add the mod's folder or .zip. The game tells you that the mod's own installer has to run, and asks first.
 You choose the language and the components, and get one tile with a switch for each component. The work is done in a copy of your game, which is
