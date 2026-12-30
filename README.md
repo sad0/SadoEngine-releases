@@ -5,6 +5,43 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 
 **This is an alpha.** Things are missing, things are broken, and a save may not work with the next version. That is why you are here.
 
+## New in alpha.10
+**From your reports**
+- **What became of an action shows above the head**, in green or red with the reason: hiding, locks, traps, pickpocketing, turning undead, spells
+  interrupted, weapons without effect. It is in the message box too. Options > Interface turns it off.
+- Hiding: a character shown as hidden is hidden for everybody, and the game says why it failed: an enemy is near, or too little skill here.
+  The button's tooltip tells the chance to hide where you stand. At level 1 in full daylight it is often under 10 %.
+- The sound of hiding comes when the character is really hidden, not at the press. A companion you hid waits for your order to strike.
+- **Stealth, find traps, turn undead, the bard's song and the shaman's dance** were all checked: they tell when they begin and end, a greyed
+  button says why, their key works for everybody selected, and the companions' AI no longer undoes your choice.
+- A companion whose AI is switched off waits for your orders, and does nothing alone.
+- Companions stop hitting what their weapons cannot hurt, tell each other about it, and leave guards far away alone.
+- Escape or a right click puts a spell or an attack down. The weapon you pick during a fight stays in hand.
+- The camera starts and stops at once, and the edges of the screen scroll without "Smooth camera".
+
+**Hero**
+- Every feature was checked, most of them in play: ten defects repaired, half of them in the original classes too.
+- The page shows a picture for each feature and the icons of the spells it gives, with their description.
+- It also says at which level the experience cap stops your class.
+- High-level abilities open at the level of the class they come from. Before, all of them opened with the first.
+- **New prices: points only, and no more drawbacks.** What you do not buy is the gain. The levels of a mix of many classes stay within reach: a second kind of spells costs half, the next ones a quarter, and past 200 % a point counts for half.
+- **Equipment has its own tab**: armor by steps (none, leather, studded leather, chain mail, plate), and each place for an item is bought: helmet, shield, gloves, one or two rings, amulet, cloak, belt, boots.
+- **The talents of the kits cost twice as much**, and what was there two or three times is there once. Immunities are sold one by one, and backstab goes from x2 to x7.
+- A Hero you already made keeps its level and every place for items. Powers that came with a drawback are gone.
+- The monk's features are priced again, now that they work.
+
+**Repairs**
+- **A level-up could lose the spells learnt since the last load.** This touched every character.
+- Monks: the hardened skin protects, the fists win attacks with the levels, and the stunning blow works.
+- Barbarians cannot be backstabbed. Barbarians and kensai walk faster, as they should.
+- The bonus of undead hunters, and of some weapons, against a kind of creature counts.
+- Winning very many levels at once no longer loses high-level abilities.
+- Looking for traps dispels illusions, with the detect illusions skill. The shaman's dance goes on after a load.
+- A blow taken by Stoneskin or Mirror Image still delivers what the weapon does besides damage, such as poison.
+- A thief who picks a lock or a pocket, or opens a chest, is seen at once.
+
+**New**: choose the look of your character's body on the Appearance page.
+
 ## New in alpha.9
 **From your reports**
 - Making a character: going back no longer adds spells or locks the ones you picked. The racial enemy is asked again too.

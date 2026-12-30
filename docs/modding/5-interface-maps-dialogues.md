@@ -80,7 +80,7 @@ property is an error at its line. All of them know `name`, `when`, `x`, `y`, `wi
 | `button` | `item`, `drag`, `align`, `tall` |
 | `field` | `hint`, `limit`, `lines`, `all` |
 | `slot` | `item`, `empty`, `drag`, `size`, `box` |
-| `grid` | `items`, `columns`, `rows`, `gap`, `row_gap`, `empty`, `drag`, `scroll`, `size`, `box`, `bar` |
+| `grid` | `items`, `columns`, `rows`, `gap`, `row_gap`, `empty`, `drag`, `scroll`, `size`, `box`, `bar`, `exact` (as many cells as items) |
 | `space` | none: it fills what is left |
 
 `shared.window` takes `title`, `width`, `height`, `big` (alone on the screen), `pause`, `tabs`, `side`, `right`, `body`, `foot`, `when`. Ready pieces:

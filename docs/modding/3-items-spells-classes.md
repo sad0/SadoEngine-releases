@@ -316,12 +316,14 @@ powers = [{ from = "CLABFI02", spells = ["SPCL321"] }]
 | Key | What |
 |---|---|
 | `id`, `name`, `names` | the id is kept in saves; `names` are other languages |
-| `price` | points of percent; below 0 it is a drawback |
+| `price` | points of percent |
 | `about`, `abouts` | what it does, in a sentence, and in other languages. Without: the description of its powers |
-| `theme` | where it stands: `body`, `magic`, `rogue`, `warrior`, `faith`, `nature`, `high` or `drawbacks` |
+| `icon` | its picture on the page, for a feature that gives no spell: `png:skins/sado/e_armor.png`, `icon:SPWI304B`. Without: the emblem of its `class`. Spells and abilities show their own icons |
+| `theme` | where it stands: `body`, `magic`, `rogue`, `warrior`, `faith`, `nature`, `high` or `gear` |
 | `advanced` | `true`: shown with the page's Advanced button |
 | `group` | one of a group at most. Names that read "Ladder: step" become a ladder. Its step of price 0 shows as taken when no other is: it must give what everybody has |
-| `family` | the first of a family costs less, by `first_less` |
+| `clashes` | a list of `{ with = ["ids"], why = "In a few words", whys = { fr_FR = "..." } }`: while one is bought the other is closed, and says why |
+| `family` | the price depends on how many of the family are bought: `first_less`, `shares` |
 | `needs`, `without` | one of these must be bought too; these cannot be there with it |
 | `class`, `kit` | what the character counts as; `kit` by its name in KITLIST.2DA |
 | `warrior` | two features with it make the character count as a fighter |
@@ -347,12 +349,13 @@ powers = [{ from = "CLABFI02", spells = ["SPCL321"] }]
 | `turns_late` | levels it turns undead late |
 | `high_level` | classes or kits whose high-level abilities it may choose |
 | `curve` | how the experience climbs: a weight for each class |
+| `places_worn` | where it may wear something: `helmet`, `shield`, `gloves`, `amulet`, `cloak`, `belt`, `boots`, `ring`, `second ring` |
 | `barred` | what it can never use |
 | `protections` | how many magical protections may be worn together |
 | `grows` | hundredths at each level: `armour_class`, `magic_resistance`, `physical_resistance` |
 | `marks` | rules without a number |
 
-`[[class_models]]` (`id`, `name`, `names`, `features`) adds a class to start from. `[class_prices]` (`base`, `floor`, `first_less`) sets the
+`[[class_models]]` (`id`, `name`, `names`, `features`) adds a class to start from. `[class_prices]` (`base`, `floor`, `first_less`, `shares`, `soft`) sets the
 prices of all; the last mod that says it wins. The whole catalogue to copy from is `gui/mods/customclass/mod.toml`.
 
 A kit in the old sense, with its own table and its line in KITLIST.2DA, can be added with `twoda_row` and whole files; its name and
