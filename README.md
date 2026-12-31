@@ -5,6 +5,37 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 
 **This is an alpha.** Things are missing, things are broken, and a save may not work with the next version. That is why you are here.
 
+## New in alpha.11
+**Mods made for WeiDU and EEex**
+- **Try anyway**: a mod whose installer refuses your game, because it was written for another one, can be converted all the same. Its tile keeps a
+  warning and names the pictures or files your game lacks.
+- **Mods that ask for EEex** are let in. The tile says when they use something we do not have yet, so you know before you play.
+- Installers that ask questions show them on the mods page.
+- **The texts of the game a mod rewrites, the voices of its lines and the wording for a heroine are converted.** They were lost before:
+  **convert your mods again** to have them.
+- Two mods can now change the same store, script or table. Most of the files that made mods clash do not any more.
+- **Replace a mod by a newer version, or take it away, from the page.** Both can be undone. A mod can say what it needs and what it clashes with.
+- We started playing with real mods: BG1 NPC Project, Tweaks Anthology, Item Revisions and Artisan's Kitpack. They work in part, and seven faults of
+  the engine were repaired on the way. No quest of a mod was played to its end yet: tell us what you find.
+
+**Spells**
+- **Preparations**, the shield button: your protections in a set, cast at one click. One spell a round for each caster, in fast-forward
+  outside fights. A set stops when an enemy comes. "Remember what I cast" makes one while you play.
+- **The big spell menu**, the book button beside the bar's tabs: every level at once, by kind, with a search and favourites. The game waits
+  while it is open; an option turns that off.
+- **The prayers a kit gives go to the prayer book**, as in the original: avengers, stalkers, beast masters and shamans. They were special
+  abilities before. They are memorised like the others; a shaman casts them freely. A save made before is changed once, when you load it: rest to have
+  them ready.
+- A sequencer or a contingency takes the copy of the book you picked.
+
+**Several characters selected**: the bar shows stealth, turn undead, find traps and the song when one of them at least has the skill. A click is for
+each who can, and the tooltip tells how each of them stands.
+
+**Rules**: fighters, paladins, rangers and monks reach a THAC0 of 0 at level 21, as in the original. They stopped at 1.
+
+**For modders**: patches for stores, scripts, tables, .INI files and texts of the game, `[[needs]]` and `[[clashes]]`, and `mods check`, which finds
+misspelt lines. See the modding pages.
+
 ## New in alpha.10
 **From your reports**
 - **What became of an action shows above the head**, in green or red with the reason: hiding, locks, traps, pickpocketing, turning undead, spells

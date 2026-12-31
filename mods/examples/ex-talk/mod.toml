@@ -8,6 +8,12 @@ description = "Firebead Elvenhair, in Beregost, tells how he came by his books. 
 category = "quests"
 games = ["bg1"]
 
+# (it goes without ex-quest too; with it, it comes after it)
+[[after]]
+id = "ex-quest"
+name = "A loan (example)"
+reason = "Both give Firebead a reply more: this one stands above the loan."
+
 [strings]
 greets = "Ah, a visitor. Mind the pile on the left, it leans."
 farewell = "I will let you read."
@@ -20,6 +26,7 @@ offer = "Bring me one that I do not have, and we shall talk again."
 [translations.fr_FR]
 mod_name = "Encore un mot (exemple)"
 mod_description = "Firebead Elvenhair, à Beregost, raconte d'où viennent ses livres. Imoen a son mot à dire."
+after_ex-quest = "Les deux donnent une réponse de plus à Firebead : celle-ci se place au-dessus du prêt."
 
 [[patch]]
 file = "FIREBE.DLG"

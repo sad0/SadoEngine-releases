@@ -20,9 +20,9 @@ value = 40
 | `field` | `field`, `value` | a named field of the header |
 | `strref` | `field` or `offset`, `string` | a text field: a name of your `[strings]` |
 | `set` | `path`, `value` | any named field, also inside abilities and effects |
-| `effect_add` | the fields of an effect, below; `ability` | an effect more. `ability = 0`: of the first ability; without: while it is equipped (an item), or of the spell itself |
-| `effect_remove` | `opcode`; `ability`, or `all = true` | takes away the effects of that opcode; `all`: in every ability |
-| `ability_add` | `copy` | a copy of that ability, put last |
+| `effect_add` | the fields of an effect, below; `ability`; `first` or `at` | an effect more. `ability = 0`: of the first ability; without: while it is equipped (an item), or of the spell itself. After the others, unless `first = true` or `at = 2` (as the third) say otherwise: `at` from alpha.11 |
+| `effect_remove` | `opcode`; `ability`, or `all = true`; `nth` | takes away the effects of that opcode; `all`: in every ability. `nth = 1`, from alpha.11: only the second of them |
+| `ability_add` | `copy`; `at` | a copy of that ability, put last; from alpha.11 `at = 0` puts it first |
 | `ability_remove` | `ability` | takes one away |
 | `ability_field` | `field`, `value`; `ability` | a named field of one ability, or of all of them |
 | `write` | `offset`, `size` (1, 2 or 4), `value` | for what has no name. Offsets as in IESDP |
@@ -53,20 +53,21 @@ value = 8
 | ITM | `name_unidentified`, `name_identified`, `flags`, `type`, `usability`, `min_level`, `min_strength`, `price`, `stack`, `lore`, `weight`, `desc_unidentified`, `desc_identified`, `enchantment`; files: `icon`, `ground_icon`, `description_icon` |
 | SPL | `name`, `name_identified`, `flags`, `type`, `casting_glow`, `school`, `level`, `desc`; file: `icon` |
 | CRE | `name`, `tooltip`, `xp_value`, `xp`, `gold`, `hp`, `hp_max`, `animation`, `metal_color`, `minor_color`, `major_color`, `skin_color`, `leather_color`, `armor_color`, `hair_color`, `ac`, `thac0`, `level1`, `str`, `dex`, `con`; files: `small_portrait`, `large_portrait`, `override_script`, `class_script`, `race_script`, `general_script`, `default_script`, `dialog` |
+| STO | `type`, `name`, `flags`, `sell_markup`, `buy_markup`, `depreciation`, `steal_difficulty`, `capacity`, `lore`, `identify_price`, `rooms`, `room_peasant`, `room_merchant`, `room_noble`, `room_royal`; files: `rumours_tavern`, `rumours_temple` |
 
-File names (`icon` and the others after "files") are set with `set` and take a text. **From alpha.8** a spell's `school` is
+File names (`icon` and the others after "files") are set with `set` and take a text. The row STO is from alpha.11. **From alpha.8** a spell's `school` is
 its school of magic (the byte at 0x25), and `casting_glow` the glow of the casting (the word at 0x22). In alpha.7 `school` wrote the glow.
 
 | File | Ability |
 |---|---|
-| ITM | `type`, `location`, `target`, `target_count`, `range`, `speed`, `thac0_bonus`, `dice_sides`, `dice_count`, `damage_bonus`, `damage_type`, `charges`, `projectile`; file: `icon` |
+| ITM | `type`, `location`, `target`, `target_count`, `range`, `speed`, `thac0_bonus`, `dice_sides`, `dice_count`, `damage_bonus`, `damage_type`, `charges`, `projectile`, `identified_only`, `alt_dice_sides`, `alt_dice_count`, `launcher`, `school`, `kind`, `recharge`, `flags`, `overhand`, `backhand`, `thrust`, `is_arrow`, `is_bolt`, `is_bullet`; file: `icon` |
 | SPL | `type`, `location`, `target`, `target_count`, `range`, `min_level`, `speed`, `projectile`; file: `icon` |
 
 An effect in a `path`: `opcode`, `target`, `power`, `param1` (or `p1`), `param2` (or `p2`), `timing`, `resist`, `duration`,
 `probability` (or `probability1`), `probability2`, `resource`, `dice_count`, `dice_sides`, `save_type`, `save_bonus`, `special`.
 
 `effect_add` takes `opcode`, `target`, `power`, `param1`, `param2`, `timing`, `resist` (1 when left out), `duration`, `probability` (100 when
-left out), `resource`, `dice_count`, `dice_sides`, `save_type`, `save_bonus`, `special`. In place of `opcode` it may say
+left out), `probability2` (the low end, 0 when left out), `resource`, `dice_count`, `dice_sides`, `save_type`, `save_bonus`, `special`. In place of `opcode` it may say
 `effect = "name"`, an effect of your own in Lua: see `dis-mending-ring`.
 
 ## What a creature carries and knows
@@ -98,6 +99,7 @@ memorized = 2
 | `spell_set` | `spell`; `memorized`, `to`, `level` | |
 | `spell_remove` | `spell`; `known`, `memorized` | both, unless one of them is `false` |
 | `effect_add`, `effect_remove` | as for items, without `ability` | `first = true` puts a new effect before those there are |
+| `effects_long` | | from alpha.11: writes its effects in the long form, which holds more. `effect_add` then takes `parent` too: the item or spell the effect counts as |
 
 Slots: `helmet`, `armor`, `shield`, `gloves`, `ring_left`, `ring_right`, `amulet`, `belt`, `boots`, `weapon1` to `weapon4`, `quiver1` to `quiver4`,
 `cloak`, `quick1` to `quick3`. A spell named like the game's (SPWI304) needs no `kind` and `level`; another says `kind = "wizard"`, `"priest"`
@@ -145,7 +147,37 @@ at = "Container 1"
 add = [{ item = "EXDIRK" }]
 ```
 
-From Lua, `party()[1]:give("EXDIRK")` puts one into a pack. A store has no patch yet: a whole STO file.
+A store, next section. Or from Lua: `party()[1]:give("EXDIRK")` puts one into a pack.
+
+## What a store sells
+**Experimental, from alpha.11**
+
+<!-- from mods/examples/ex-gear/mod.toml -->
+```toml
+[[patch]]
+file = "INN3351.STO"
+op = "store_add"
+item = "EXDIRK"
+count = 2
+identified = true
+```
+
+| `op` | Lines | What |
+|---|---|---|
+| `store_add` | `item`; `count`, `endless`, `charges`, `charges2`, `charges3`, `expiry`, `identified`, `unstealable`, `stolen`, `undroppable`, `before`, `at` | `count` pieces for sale, one without it; `endless = true` never runs out. `charges` is also the number in a pile, such as 20 arrows. `before = "POTN08"` gives the place in the list, else it is the last; `at` says it as a number from 0 |
+| `store_set` | `item`; `to`, `nth`, and the lines above without `before` and `at` | changes what is sold already: every entry of that name, or its `nth` (from 0). `to` sells another item in its place |
+| `store_remove` | `item`; `nth` | no longer sold: every entry of that name, or its `nth` |
+| `drink_add` | `name`, a text; `price`, `strength`, `rumour`, `at` | a drink; `rumour`: the dialogue its rumours come from |
+| `drink_remove` | `number` | takes a drink off the list, by its number from 0 |
+| `cure_add` | `spell`; `price`, `at` | a spell cast for money |
+| `cure_remove` | `spell` | |
+| `store_buys` | `add`, `remove`: lists of kinds of items | what it buys from the party |
+
+- Two mods may fill the same store. The same item added twice adds up. When one mod takes away what another adds, or both set another
+  `count`, the later one wins and both tiles say so.
+- Names for `field` and `set`, with the prices in percent and `rooms` as bits: the row STO in the table above.
+- Two mods that change the same drink or cure are not told apart: the later one wins.
+- A save keeps the stores the party has been in. Your changes reach the others, and all of them in a new game.
 
 ## Upgrades of single items
 **Experimental, from alpha.7**

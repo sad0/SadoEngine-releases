@@ -17,7 +17,7 @@ lays the changes over the game's files each time it starts. Switch the mod off a
 file, as long as they do not change the same field.
 
 ## Stable and experimental
-Each chapter carries a label and the version it works from. This describes version **0.1.0-alpha.10**.
+Each chapter carries a label and the version it works from. This describes version **0.1.0-alpha.11**.
 
 - **Stable**: a mod that uses it keeps working in later versions. If it ever has to change, the release notes say so one version
   before.
@@ -29,11 +29,14 @@ Each chapter carries a label and the version it works from. This describes versi
 | `[translations]`; tile picture, category and games | stable | alpha.7 | 1 |
 | The mod's own name, description and options in other languages; `{strref:name}` in tables, scripts and texts | stable | alpha.8 | 1 |
 | Patches of items, spells, creatures, 2DA and IDS files, texts | stable | alpha.1 | 3, 4 |
+| Sounds of texts, a heroine's wording, texts of the game changed | experimental | alpha.11 | 1 |
+| Stores, .INI files, blocks inside scripts, rows and columns of tables, the music and rest of an area | experimental | alpha.11 | 3, 4, 5 |
 | BAF blocks in scripts | stable | alpha.1 | 4 |
 | Items, spells and effects of a creature; `met_creatures` | experimental | alpha.8 | 3 |
 | New states and replies in dialogues | stable | alpha.1 | 5 |
 | Replies and states of the game changed or taken away; chains with branches | experimental | alpha.8 | 5 |
 | Interjections in dialogues | experimental | alpha.1 | 5 |
+| `[[needs]]`, `[[clashes]]`, `[[after]]`; replacing and removing a mod on the page | experimental | alpha.11 | 1 |
 | Rules in Lua: events, creatures, own effects, actions, conditions, statistics, timers | stable | alpha.1 | 2 |
 | Cantrips and spell levels above the game's | experimental | alpha.7 | 3 |
 | Upgrades of single items; paying, handing items over, the forge | experimental | alpha.7 | 2, 3 |

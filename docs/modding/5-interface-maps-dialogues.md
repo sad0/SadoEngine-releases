@@ -72,7 +72,7 @@ property is an error at its line. All of them know `name`, `when`, `x`, `y`, `wi
 
 | Element | Own properties |
 |---|---|
-| `panel` | `title`, `on_close`, `on_return`, `float`, `modal`, `gap`, `dock`, `margin`, `scale`, `opacity`, `over`, `above`, `popup`, `yields`, `hides`, `on_move`, `on_resize`, `on_edit`, `on_undo`, `order`, `big`, `beside`, `pause`, `cross`, `whole`, `aside` |
+| `panel` | `title`, `on_close`, `on_return`, `float`, `modal`, `gap`, `dock`, `margin`, `scale`, `opacity`, `over`, `above`, `popup`, `yields`, `hides`, `on_move`, `on_resize`, `on_edit`, `on_undo`, `order`, `big`, `beside`, `pause`, `cross`, `whole`, `aside`, `low`, `on_key`, `on_text` (these three from alpha.11) |
 | `row` | `gap`, `align`, `opacity` |
 | `column` | `gap`, `align`, `opacity`, `scroll`, `follow`, `bar`, `whole_lines`, `whole_rows`, `most`, `items`, `each`, `row_height` |
 | `text` | `align`, `coded` |
@@ -225,6 +225,10 @@ Yes or no: `at_random`, `bright`, `disabled`, `everywhere`, `foot_apart`, `has_f
 
 `hours` are 24 bits, bit 0 from 0:30 to 1:30. Shapes are lists of corners: `shape` for a container, a region or a wall; `open`, `closed`,
 `open_cells`, `closed_cells` for a door. Walls have no name: `at` is their size as the editor writes it.
+
+**From alpha.11** the area itself has fields for `op = "set"`: `flags`, `type`, `rain`, `snow`, `fog`, `lightning`, `wind`; files `north`, `east`, `south`,
+`west`, `script`, `rest_movie_day`, `rest_movie_night`. Its music and its rest, as a `path`: `song.day`, `song.night`, `song.victory`, `song.battle`, `song.defeat`, `song.day_sound`, `song.day_sound2`, `song.day_volume`, `song.night_sound`, `song.night_sound2`, `song.night_volume`, `song.reverb`;
+`rest.text1` to `rest.text10`, `rest.creature1` to `rest.creature10`, `rest.creatures`, `rest.difficulty`, `rest.stays`, `rest.wander`, `rest.follow`, `rest.most`, `rest.on`, `rest.chance_day`, `rest.chance_night`.
 
 Two mods may add things to one area and change different fields of one creature. A changed area shows in a new game or where the party has
 not been; its walls and its ground change at once. A whole new area is a set of files: ARE, WED, TIS or PVRZ and its BMPs in `files/`.

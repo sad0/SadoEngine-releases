@@ -80,6 +80,14 @@ op = "area_items"
 at = "Container 1"
 add = [{ item = "EXDIRK" }]
 
+# and two in the inn of Feldepost, in Beregost
+[[patch]]
+file = "INN3351.STO"
+op = "store_add"
+item = "EXDIRK"
+count = 2
+identified = true
+
 # ---------------------------------------------------------------- an item of the game
 [[patch]]
 file = "SW1H01.ITM"

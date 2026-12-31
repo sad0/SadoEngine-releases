@@ -17,17 +17,22 @@
 | `COPY` a new file into `override` | put it into `files/` |
 | `COPY_EXISTING` + `WRITE_LONG` | `op = "field"` or `"set"`; `op = "write"` for an offset without a name |
 | `SAY NAME1 @1`, `.tra` files | `op = "strref"`, `[strings]`, `[translations.fr_FR]` |
+| `STRING_SET` | from alpha.11: `[[text]]`, see [page 1](1-start-here.md) |
+| `@1 = ~Hello~ [MYHELLO]`, `~his~ ~hers~` in a .tra | from alpha.11: `[sounds]`, `[strings_woman]` |
 | `ADD_ITEM_EQEFFECT`, `ADD_SPELL_EFFECT`, `LPF ADD_...` | `op = "effect_add"` |
 | `LPF DELETE_EFFECT` | `op = "effect_remove"` |
 | `LPF ALTER_EFFECT` | `op = "set"` with `ability[*].effect[opcode=N].field` |
-| `ADD_STORE_ITEM` | not yet: a whole STO file |
+| `ADD_STORE_ITEM`, `REMOVE_STORE_ITEM` | from alpha.11: `op = "store_add"`, `"store_remove"`, `"store_set"`, see [page 3](3-items-spells-classes.md) |
 | `ADD_CRE_ITEM`, `REPLACE_CRE_ITEM`, `REMOVE_CRE_ITEM` | from alpha.8: `op = "item_add"`, `"item_set"`, `"item_remove"` |
 | `ADD_KNOWN_SPELL`, `ADD_MEMORIZED_SPELL` | from alpha.8: `op = "spell_add"` |
-| `SET_2DA_ENTRY` | `op = "twoda_set"`: `row`, `col`, `value` |
-| `APPEND` a row to a 2DA | `op = "twoda_row"`: `row`, `values` |
+| `SET_2DA_ENTRY` | `op = "twoda_set"`: `row`, `col`, `value`; `nth` when several rows have that name (from alpha.11) |
+| `APPEND` a row to a 2DA | `op = "twoda_row"`: `row`, `values`; from alpha.11 `new = true` beside a row of that name, `at` for its place |
+| `APPEND_COL`, `REMOVE_2DA_ROW` | from alpha.11: `op = "twoda_column"`: `col`, `value`; `op = "twoda_remove"`: `row`, `nth` |
 | `APPEND` to an IDS file | `op = "ids_add"`: `value`, `name` |
 | `APPEND` any other text file | `op = "append"`: `text` |
 | `EXTEND_TOP`, `EXTEND_BOTTOM` | `op = "script_top"`, `"script_bottom"`: `baf`, or `source` for a file of the mod |
+| `DECOMPILE_AND_PATCH` with `REPLACE_TEXTUALLY` | from alpha.11: `op = "script_replace"`: `find`, a whole block as the .BCS file has it, and `bcs`, what takes its place (left out: nothing) |
+| `REPLACE_TEXTUALLY` in an .INI file | from alpha.11: `op = "ini_set"`: `section`, `key`, `value` |
 | `ADD_KIT` | `twoda_row` for each table; your texts as `{strref:name}` from alpha.8 |
 | `ADD_SPELL` | the file in `files/`, `ids_add` on SPELL.IDS |
 | `EXTEND_BOTTOM` in a .d file | `op = "dlg_add_reply"` |
@@ -39,7 +44,7 @@
 | `INTERJECT_COPY_TRANS2`, `3`, `4` | from alpha.8: `keep_actions`, `enter_anywhere`, both |
 | `ADD_AREA_...`, `fj_are_structure` | `op = "area_add"`, `"area_set"`, `"area_remove"`, `"area_items"` |
 | components, `ASK_EVERY_COMPONENT` | `[options]` and `when`, or two mods |
-| `REQUIRE_COMPONENT`, `FORBID_COMPONENT` | not yet: say it in the description |
+| `REQUIRE_COMPONENT`, `FORBID_COMPONENT` | from alpha.11: `[[needs]]`, `[[clashes]]`, for whole mods |
 | `GAME_IS`, `GAME_INCLUDES` | `games` in `[mod]` greys the tile; in Lua `game.part` |
 | `ACTION_IF`, `PATCH_IF`, loops, macros | Lua, while the game runs |
 | `WeiDU.log`, `--change-log` | `sado-engine mods --file NAME.EXT` |
@@ -90,11 +95,18 @@ In alpha.7 the mods page refuses a WeiDU mod and says so: it has no `mod.toml`. 
 From alpha.8 a player can do it on the mods page: "Add a mod...", the folder or .zip with the `.tp2`, "Convert it...". WeiDU comes with the
 engine. The player is asked first, because your mod's installer runs on their computer; then they choose language and components. The
 result is one tile, off at first, with a switch for each component. What this means for your mod:
-- A component that asks a question while it installs (`READLN`) cannot be converted. Offer the choices as subcomponents.
+- A component that asks a question while it installs (`ACTION_READLN`, `PATCH_READLN`): from alpha.11 the page shows what you printed before it, and
+  a field for the answer. Print the whole question, with the answers you accept. What a .bat or .sh of yours asks cannot be answered. Subcomponents
+  are still clearer for the player. Before alpha.11 such a component cannot be converted.
+- A component for another game (`REQUIRE_PREDICATE GAME_IS ...`): from alpha.11 the page names the games, and "Try anyway" lifts that
+  one condition. `GAME_IS` elsewhere gets the true answer (`bgee`, `bg2ee`, `eet`). A warning stays on the tile.
 - `REQUIRE_COMPONENT` and `FORBID_COMPONENT` between your components are followed by the switches.
 - When a component changes what an earlier one made, switching the earlier one off needs a new conversion. The page says so.
 - The packed Siege of Dragonspear of the Steam, GOG and Beamdog games lies open in that copy: your mod sees one game, as after DLC Merger.
-- EEex is not there. A component that requires it is left out, and the page says so.
+- EEex: from alpha.11 `MOD_IS_INSTALLED ~EEex.tp2~`, `ID_OF_LABEL ~EEex.tp2~ ~B3-EEex-Main~` and `FILE_EXISTS` of its files are answered yes. What your
+  component writes is then compared with what works here, and its line on the page names what does not. EEex's files are empty in that copy:
+  do not read or patch them. Before alpha.11 a component that requires EEex is left out.
+- IEX is not there.
 - Give the mod's name, author and version in `<mod>.ini` or in the tp2: the tile shows them.
 
 The same from the command line, for one component or several (`--component 0,10,20`, from alpha.8):
@@ -104,14 +116,16 @@ sado-engine mods convert <mod folder> --tp2 setup-mymod.tp2 --component 0 --game
 ```
 
 It copies the game, installs the component into the copy with WeiDU, compares, and writes a mod with patches, texts and files. Your
-game is not touched. Then it checks its own work: with the mod, the game must give the files WeiDU gave. More options: `--id`, `--lang en_US`,
+game is not touched. Then it checks its own work: with the mod, the game must give the files WeiDU gave. From alpha.11, `--anyway` tries a component
+made for another game, and `--answer 50=yes` answers component 50, once for each question, in their order. More options: `--id`, `--lang en_US`,
 `--work <folder>` for the copy, `--keep` to keep it.
 
 Know before you share the result:
 - The components as they install on **that** game with **those** answers.
-- Effects and abilities of items and spells added or taken away, and formats without a patch, come as whole files. Creatures beyond their
-  header and changed replies do too in alpha.7; from alpha.8 they are patches where a patch can say it.
-- Changed texts of the game and removed files are left out, with a note.
+- Formats without a patch come as whole files. Creatures beyond their header and changed replies do too in alpha.7; from alpha.8 they are
+  patches where a patch can say it, and from alpha.11 so are effects and abilities of items and spells, stores, areas, tables, scripts and .INI files.
+- Removed files are left out, with a note; so are changed texts of the game before alpha.11, and sounds of texts are lost: convert the mod
+  again. A sound that WeiDU puts where the game's own voice of that name goes before it is left out too, and named.
 - **In alpha.7, texts inside scripts, 2DA cells and whole files keep WeiDU's numbers.** They are right while the mod is alone, and may show
   the wrong text beside another mod. From alpha.8 they are named like all others: convert the mod again.
 - In alpha.7 it does not work on Windows. From alpha.8 it does: tried with the Windows program under Wine, not yet on a real Windows.
@@ -169,8 +183,9 @@ EEex_Key_AddPressedListener(function(key)
 end)
 ```
 
-The installer of many such mods asks for EEex and refuses a game without it. "Convert it..." then says so, with the installer's reason:
-install EEex and the mod into the game's folder with WeiDU instead.
+The installer of many such mods asks for EEex and refuses a game without it. From alpha.11 "Convert it..." lets them in, and then says for each
+component whether everything it uses of EEex works here, or what does not. Mods that need LuaJIT (`require("ffi")`) or patterns in
+`InfinityLoader.db` are converted too, but those parts can never work.
 
 Mods for EEex that WeiDU put into the game's folder have one tile on the mods page, "Mods made for EEex": all of them or none, off at
 first. From a terminal: `sado-engine play --eeex`.
