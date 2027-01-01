@@ -17,7 +17,7 @@ lays the changes over the game's files each time it starts. Switch the mod off a
 file, as long as they do not change the same field.
 
 ## Stable and experimental
-Each chapter carries a label and the version it works from. This describes version **0.1.0-alpha.11**.
+Each chapter carries a label and the version it works from. This describes version **0.1.0-alpha.12**.
 
 - **Stable**: a mod that uses it keeps working in later versions. If it ever has to change, the release notes say so one version
   before.

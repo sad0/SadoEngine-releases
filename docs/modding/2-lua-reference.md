@@ -135,7 +135,7 @@ What it can be asked to do. Everything is carried out after the running step, in
 | Function | What |
 |---|---|
 | `c:damage(amount, type, by)`, `c:heal(amount)` | `type`: a damage type, `magic` when left out; `by`: who did it |
-| `c:apply({opcode=, param1=, param2=, seconds=, ...}, by)` | an effect. Also: resource, special, source, power, resist, save_type, save_bonus, dice_count, dice_sides, timing, duration |
+| `c:apply({opcode=, param1=, param2=, seconds=, ...}, by)` | an effect. Also: resource, special, source, power, resist, save_type, save_bonus, dice_count, dice_sides, timing, duration; after alpha.11 also level (the caster's), param3, param4, min_level, max_level, prob_low, prob_high, school, sectype, projectile |
 | `c:apply_spell("SPWI112", by, level)`, `c:remove_effects("SPWI112")` | |
 | `c:learn("SPWI112")`, `c:forget("SPWI112")` | into its book, or out of it for good. No class is asked: that is for your mod to do |
 | `c:spell_slots("wizard", level)` | at once, two values: places a day, and copies ready. nil for cantrips at will, or without such a book |

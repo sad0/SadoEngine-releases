@@ -72,7 +72,7 @@ property is an error at its line. All of them know `name`, `when`, `x`, `y`, `wi
 
 | Element | Own properties |
 |---|---|
-| `panel` | `title`, `on_close`, `on_return`, `float`, `modal`, `gap`, `dock`, `margin`, `scale`, `opacity`, `over`, `above`, `popup`, `yields`, `hides`, `on_move`, `on_resize`, `on_edit`, `on_undo`, `order`, `big`, `beside`, `pause`, `cross`, `whole`, `aside`, `low`, `on_key`, `on_text` (these three from alpha.11) |
+| `panel` | `title`, `on_close`, `on_return`, `float`, `modal`, `gap`, `dock`, `margin`, `scale`, `opacity`, `over`, `above`, `popup`, `yields`, `hides`, `on_move`, `on_resize`, `on_edit`, `on_undo`, `order`, `big`, `beside`, `pause`, `cross`, `whole`, `aside`, `low`, `on_key`, `on_text` (these three from alpha.11), `fits` (from alpha.12: with larger letters the window grows no higher than the screen, for one that a picture fills) |
 | `row` | `gap`, `align`, `opacity` |
 | `column` | `gap`, `align`, `opacity`, `scroll`, `follow`, `bar`, `whole_lines`, `whole_rows`, `most`, `items`, `each`, `row_height` |
 | `text` | `align`, `coded` |

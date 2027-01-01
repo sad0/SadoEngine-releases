@@ -199,6 +199,10 @@ first. From a terminal: `sado-engine play --eeex`.
 | **Not there** | opcode 400 |
 
 What is different, also in a mod that works:
+- `applyEffect` uses, after alpha.11, also the caster's level, the second and third amounts, the level limits, the chances, school, type,
+  projectile, and the variable name of opcodes 187, 265 and 309. `m_res2`, `m_res3` and the fourth and fifth amounts are not used here: a
+  message says so once.
+- After alpha.11, a creature that looks around itself (`sprite:getAllOfTypeInRange`...) is not in its own list.
 - A change is carried out at the end of the running step, even with "Instantly" in the name. Variables change at once.
 - The fields of a creature (`sprite.m_...`) are read, never written.
 - `EEex_GameState_AddInitializedListener` is called when the first game is there.

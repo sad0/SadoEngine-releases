@@ -5,6 +5,31 @@ sound, no text of theirs. It reads them from **your own copy** of the Enhanced E
 
 **This is an alpha.** Things are missing, things are broken, and a save may not work with the next version. That is why you are here.
 
+## New in alpha.12
+**From your reports**
+- **Bhaalspawn powers**: a hero who starts in Siege of Dragonspear or Shadows of Amn gets their six powers. They always go to the hero, even when
+  someone else has the first portrait, and an imprisoned hero stays in the party.
+- **Character creation**: going back to pick another race or class rolls the scores again, so the racial bonuses count.
+- **Hero class**: THAC0 8 and 9 in 10 levels no longer cost more than a fighter's 10.
+- **Two weapons**: the second weapon is in the other hand, on the paper doll and in the world, with its own swings.
+- **Time Stop**: the world turns grey except for the caster and whoever can still move; a save made during it carries on in it.
+- **Quick loot bar**: it no longer covers open windows.
+- **Zoom**: zooming out past the edge of a map no longer jumps away from the edge.
+- **Water**: moving water stays water while paused (no more dark squares along the camp's river).
+
+**New**
+- **Text size**: Options > Interface, 100 to 150 %. A window too tall for the screen scrolls under its title.
+- **Stores**: a star marks the weapons the selected character is proficient in, a book marks the scrolls they can still learn (in the inventory
+  too), and the filters stay when you switch characters. The party stash beside a store can be hidden, and stays hidden.
+- **Converting a mod**: a bar with the real steps; while the mod's installer runs it shows the time, not a fake percentage. Lighter on disk when
+  the game has to be copied.
+- **Honour mode** is coming: a greyed card in the setup. One single save, nothing that makes life easier.
+
+**For modders**: the EEex bridge passes every field of an effect; a panel can use `fits`.
+
+**Know your way around animations?** I honestly have no idea what I'm doing there :D If you've worked with 3D character animation (walks, attacks,
+retargeting), any help or advice is welcome. Come say hi in the Sado Engine discussion channel.
+
 ## New in alpha.11
 **Mods made for WeiDU and EEex**
 - **Try anyway**: a mod whose installer refuses your game, because it was written for another one, can be converted all the same. Its tile keeps a
@@ -238,7 +263,7 @@ the camp from the world map. The setup page of a new game can turn it off.
 report you can send.
 
 ## Start
-1. Download the archive for your system from the [releases page](https://github.com/sad0/SadoEngine-releases/releases/latest), and unpack it into a folder of its own (not the game's). [Step by step](INSTALL.md)
+1. Download the archive for your system below, and unpack it into a folder of its own (not the game's).
 2. Start `sado-engine`. The program is not signed: Windows may ask before it runs it the first time.
 3. It looks for your games by itself. If it finds none, paste the path of the game's folder (Ctrl+V), or find it in the list of folders.
 
